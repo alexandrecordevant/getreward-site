@@ -1,0 +1,23 @@
+/* Thème expert-comptable : le grand livre. Papier réglé, encre bleu-noir, marge rouge de registre, titres en égyptienne, chiffres alignés. */
+@import url("https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap");
+@import url("_commun.css?v=20261130");
+:root{--bg:#f6f5ef;--surface:#fffefa;--ink:#1a2230;--muted:#566070;--line:#d5d6cd;--accent:#8a2738;--accent-soft:#f1e4e3;--on-accent:#fff;
+--rule:#e4e6dc;--ok:#2c6a43;--warn:#8a5a00;--ok-soft:#e2eee3;--warn-soft:#f7edd3;--bad:#a3301b;
+--font-title:"Zilla Slab",Rockwell,Georgia,serif;--font-text:"Work Sans","Segoe UI",system-ui,sans-serif;--title-weight:700;--title-spacing:-.005em;
+--r-lg:8px;--r-md:6px;--r-sm:4px;--r-btn:4px;--bw:1px;--btn-spacing:.01em;
+--bg-deco:repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px) var(--bg);color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#11151c;--surface:#181e28;--ink:#e8e6df;--muted:#a2a9b5;--line:#2c3441;
+--accent:#eba3ae;--accent-soft:#33202a;--on-accent:#1b1014;--rule:#171c25;--ok:#8fd0a3;--warn:#e6bd6a;--ok-soft:#1c3324;--warn-soft:#382c12;--bad:#f19a85;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11151c;--surface:#181e28;--ink:#e8e6df;--muted:#a2a9b5;--line:#2c3441;
+--accent:#eba3ae;--accent-soft:#33202a;--on-accent:#1b1014;--rule:#171c25;--ok:#8fd0a3;--warn:#e6bd6a;--ok-soft:#1c3324;--warn-soft:#382c12;--bad:#f19a85;color-scheme:dark}
+body{font-variant-numeric:tabular-nums}
+h1{font-size:clamp(1.9rem,5.2vw,2.9rem);line-height:1.14}
+/* La double marge rouge du registre, à gauche du contenu */
+.wrap{border-left:3px double var(--accent);padding-left:clamp(14px,3vw,28px)}
+.top{border-bottom:1px solid var(--line);padding-bottom:12px}
+.tag{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em}
+.brand{color:var(--ink)}
+.safe{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);font-weight:500}
+.cmp b,.gainline b{font-family:var(--font-title)}
+.step h3{color:var(--accent)}
+.mini .say{font-family:var(--font-title);font-style:normal;font-weight:500;font-size:1.15rem}
