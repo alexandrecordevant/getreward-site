@@ -89,7 +89,7 @@ footer{text-align:center;font-size:.9rem;color:var(--muted);padding:24px 16px 40
    </div>
   </div>
   <p class="gainline"><span><b>Avant :</b> 1 h à 1 h 30 par dossier</span><span><b>Avec l'assistant :</b> 15 min pour relire</span><small>estimations sur un exemple fictif</small></p>
-  <a class="cta" href="#demande">Je veux ça pour mon agence</a>
+  <a class="cta" href="/?d=courtier#contact">Je veux ça pour mon agence</a>
  </div>
 </section>
 <section class="band" style="padding-top:0">
@@ -128,69 +128,18 @@ footer{text-align:center;font-size:.9rem;color:var(--muted);padding:24px 16px 40
 
 <section class="band" id="demande" style="padding-top:0">
  <div class="wrap">
-  <h2>La même chose sur un de vos dossiers ?</h2>
-  <p class="sub">Laissez votre e-mail : je vous propose 20 minutes pour faire le même travail sur un dossier type de votre agence, anonymisé. Sans engagement.</p>
-  <form id="f" novalidate>
-   <input type="hidden" name="domaine" value="courtier">
-   <input type="hidden" name="ref" id="ref">
-   <div class="hp" aria-hidden="true"><label>Ne pas remplir <input type="text" name="site" tabindex="-1" autocomplete="off"></label></div>
-   <label>E-mail professionnel<input type="email" name="email" autocomplete="email" required></label>
-   <label>Agence ou cabinet<input type="text" name="structure" autocomplete="organization" required></label>
-   <label>Dossiers montés par mois
-    <select name="volume" required>
-     <option value="">Choisir…</option><option>Moins de 10</option><option>10 à 25</option><option>25 à 50</option><option>Plus de 50</option>
-    </select>
-   </label>
-   <label class="consent"><input type="checkbox" name="accord" value="oui" required><span>J'accepte que GetReward utilise ces informations pour me recontacter au sujet de cette démo. Elles ne sont ni revendues ni partagées. <a href="/mentions-legales/">Détails</a></span></label>
-   <p id="err" role="alert" tabindex="-1" hidden></p>
-   <button class="cta" id="send" type="submit">Je veux voir ça sur mes dossiers</button>
-  </form>
-  <div id="thanks" tabindex="-1" hidden><h3>Merci, c'est noté.</h3><p>Je reviens vers vous sous 24 h ouvrées pour caler 20 minutes. Alexandre, GetReward</p></div>
+  <h2>La même chose sur vos dossiers ?</h2>
+  <p class="sub">Décrivez-moi en deux lignes la tâche qui revient chaque semaine chez vous. Je vous réponds par écrit sous 24 h ouvrées. Le premier échange est gratuit.</p>
+  <a class="cta" href="/?d=courtier#contact">Parler de mon agence</a>
  </div>
 </section>
 
 <footer>GetReward · SARL GETREWARD · Saint-Georges-d'Orques (34) · <a href="/mentions-legales/">Mentions légales et confidentialité</a> · Démonstration sur données fictives</footer>
 
+<script src="../board.js?v=20261201"></script>
 <script>
-// Script Google (Apps Script) qui écrit dans l'onglet « Démos » du Google Sheet « Prospection GetReward ».
-// Code à déployer : fabrique/scripts/apps-script-demos.gs. Tant qu'il est vide, le formulaire renvoie vers l'e-mail.
-var ENDPOINT = "https://script.google.com/macros/s/AKfycbzPVY-6_4zWWAqGYzcoIjerqW19hUifjtfenPz4H3H6TxoETXhOvApHGgu87XB1ZAlgvw/exec";
-var ref = "";
-try { ref = (new URLSearchParams(location.search).get('r') || '').replace(/[^0-9A-Za-z-]/g, '').slice(0, 20); } catch (e) {}
-document.getElementById('ref').value = ref;
-
-function ping(type) {
-  if (!ENDPOINT) return;
-  var b = new URLSearchParams({type: type, domaine: 'courtier', ref: ref || 'direct'});
-  try { fetch(ENDPOINT, {method: 'POST', mode: 'no-cors', body: b, keepalive: true}); } catch (e) {}
-}
-ping('vue');
-var v = document.getElementById('v'), played = false, ended = false;
-v.addEventListener('play', function () { if (!played) { played = true; ping('lecture'); } });
-v.addEventListener('ended', function () { if (!ended) { ended = true; ping('fin'); } });
-
-var f = document.getElementById('f'), err = document.getElementById('err'), send = document.getElementById('send');
-function fail(msg) { err.textContent = msg; err.hidden = false; err.focus(); }
-f.addEventListener('submit', function (ev) {
-  ev.preventDefault(); err.hidden = true;
-  if (!f.checkValidity()) { var bad = f.querySelector(':invalid:not(form)'); fail('Il manque une réponse : ' + (bad.closest('label').firstChild.textContent.trim() || 'un champ')); bad.focus(); return; }
-  if (f.site.value) return;
-  var body = new URLSearchParams(new FormData(f)); body.set('type', 'formulaire');
-  if (!ENDPOINT) {
-    var lines = []; body.forEach(function (v, k) { if (['site', 'type', 'accord'].indexOf(k) < 0 && v) lines.push(k + ' : ' + v); });
-    location.href = 'mailto:contact@getreward.pro?subject=' + encodeURIComponent('Démo courtier') + '&body=' + encodeURIComponent(lines.join('\n'));
-    var t0 = document.getElementById('thanks');
-    t0.innerHTML = '<h3>Votre messagerie s\'ouvre avec le message prêt.</h3><p>Il ne reste qu\'à l\'envoyer. Si rien ne s\'ouvre, écrivez à <b>contact@getreward.pro</b> en indiquant votre agence : je vous réponds sous 24 h ouvrées.</p>';
-    f.hidden = true; t0.hidden = false; t0.focus(); return;
-  }
-  send.disabled = true; send.textContent = 'Envoi…';
-  fetch(ENDPOINT, {method: 'POST', mode: 'no-cors', body: body}).then(function () {
-    f.hidden = true; var t = document.getElementById('thanks'); t.hidden = false; t.focus();
-  }).catch(function () {
-    send.disabled = false; send.textContent = 'Je veux voir ça sur mes dossiers';
-    fail("L'envoi n'a pas abouti. Réessayez, ou écrivez à contact@getreward.pro.");
-  });
-});
+// Comptage des vues et des lectures vidéo (onglet « Démos »). Le formulaire est sur l'accueil (/#contact).
+GRPing('vue', 'courtier'); GRVideo('courtier');
 </script>
 </body>
 </html>

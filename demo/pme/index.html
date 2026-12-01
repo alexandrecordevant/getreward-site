@@ -68,7 +68,7 @@ video{width:100%;aspect-ratio:16/9;border-radius:20px;background:#000;border:2px
    </div>
   </div>
   <p class="gainline"><span><b>Avant :</b> personne pour vous le dire</span><span><b>Avec l'assistant :</b> 5 min de lecture le lundi</span><small>estimations sur un exemple fictif</small></p>
-  <a class="cta" href="#demande">Je veux ça pour mon entreprise</a>
+  <a class="cta" href="/?d=pme#contact">Je veux ça pour mon entreprise</a>
  </div>
 </section>
 <section class="band" style="padding-top:0">
@@ -147,22 +147,9 @@ Sophie</div></span></div>
 
 <section class="band" id="demande" style="padding-top:0">
  <div class="wrap">
-  <h2>Votre lettre du lundi ?</h2>
-  <p class="sub">Laissez votre e-mail : je vous montre en 30 minutes ce que ça donne avec vos vrais relevés, sans rien installer. Sans engagement.</p>
-  <form id="f" novalidate>
-   <input type="hidden" name="ref">
-   <div class="hp" aria-hidden="true"><label>Ne pas remplir <input type="text" name="site" tabindex="-1" autocomplete="off"></label></div>
-   <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
-   <label>Entreprise et activité<input type="text" name="structure" autocomplete="organization" required></label>
-   <label>Chiffre d'affaires annuel
-    <select name="volume" required><option value="">Choisir…</option><option>Moins de 300 k€</option><option>300 k€ à 1 M€</option><option>1 à 5 M€</option><option>Plus de 5 M€</option></select>
-   </label>
-   <label>Ce qui vous inquiète le plus aujourd'hui (facultatif)<textarea name="remarque" rows="3"></textarea></label>
-   <label class="consent"><input type="checkbox" name="accord" value="oui" required><span>J'accepte que GetReward utilise ces informations pour me recontacter au sujet de cette démo. Elles ne sont ni revendues ni partagées. <a href="/mentions-legales/">Détails</a></span></label>
-   <p class="err" role="alert" tabindex="-1" hidden></p>
-   <button class="cta" type="submit">Je veux ma lettre du lundi</button>
-  </form>
-  <div id="thanks" class="thanks" tabindex="-1" hidden><h3>Merci, c'est noté.</h3><p>Je reviens vers vous sous 24 h ouvrées. Alexandre, GetReward</p></div>
+  <h2>La même chose sur vos dossiers ?</h2>
+  <p class="sub">Décrivez-moi en deux lignes la tâche qui revient chaque semaine chez vous. Je vous réponds par écrit sous 24 h ouvrées. Le premier échange est gratuit.</p>
+  <a class="cta" href="/?d=pme#contact">Parler de mon entreprise</a>
  </div>
 </section>
 
@@ -183,7 +170,7 @@ document.getElementById('qs').addEventListener('click', function (e) {
 });
 document.querySelectorAll('.item input').forEach(function (c) { c.addEventListener('change', function () { c.closest('.item').classList.toggle('done', c.checked); }); });
 document.querySelectorAll('.reveal').forEach(function (b) { b.addEventListener('click', function () { var m = b.nextElementSibling; m.hidden = !m.hidden; b.setAttribute('aria-expanded', String(!m.hidden)); b.textContent = m.hidden ? 'Voir le message préparé' : 'Masquer le message'; }); });
-GRForm('pme', '');
+GRPing('vue', /[?&]test=1/.test(location.search) ? 'test-pme' : 'pme'); GRVideo(/[?&]test=1/.test(location.search) ? 'test-pme' : 'pme');
 </script>
 </body>
 </html>

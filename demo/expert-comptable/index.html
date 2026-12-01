@@ -89,7 +89,7 @@ footer{text-align:center;font-size:.9rem;color:var(--muted);padding:24px 16px 40
    </div>
   </div>
   <p class="gainline"><span><b>Avant :</b> environ 45 min par dossier</span><span><b>Avec l'assistant :</b> 10 min pour relire</span><small>estimations sur un exemple fictif</small></p>
-  <a class="cta" href="#demande">Je veux ça pour mon cabinet</a>
+  <a class="cta" href="/?d=expert-comptable#contact">Je veux ça pour mon cabinet</a>
  </div>
 </section>
 <section class="band" style="padding-top:0">
@@ -129,23 +129,9 @@ footer{text-align:center;font-size:.9rem;color:var(--muted);padding:24px 16px 40
 
 <section class="band" id="demande" style="padding-top:0">
  <div class="wrap">
-  <h2>La même chose sur un de vos dossiers ?</h2>
-  <p class="sub">Laissez votre e-mail : je vous propose 20 minutes pour faire le même travail sur un dossier type de votre cabinet, anonymisé. Sans engagement.</p>
-  <form id="f" novalidate>
-   <input type="hidden" name="ref" id="ref">
-   <div class="hp" aria-hidden="true"><label>Ne pas remplir <input type="text" name="site" tabindex="-1" autocomplete="off"></label></div>
-   <label>E-mail professionnel<input type="email" name="email" autocomplete="email" required></label>
-   <label>Cabinet<input type="text" name="structure" autocomplete="organization" required></label>
-   <label>Personnes au cabinet
-    <select name="volume" required>
-     <option value="">Choisir…</option><option>1 (exercice seul)</option><option>2 à 5</option><option>6 à 10</option><option>Plus de 10</option>
-    </select>
-   </label>
-   <label class="consent"><input type="checkbox" name="accord" value="oui" required><span>J'accepte que GetReward utilise ces informations pour me recontacter au sujet de cette démo. Elles ne sont ni revendues ni partagées. <a href="/mentions-legales/">Détails</a></span></label>
-   <p class="err" role="alert" tabindex="-1" hidden></p>
-   <button class="cta" type="submit">Je veux voir ça sur mes dossiers</button>
-  </form>
-  <div id="thanks" tabindex="-1" hidden><h3>Merci, c'est noté.</h3><p>Je reviens vers vous sous 24 h ouvrées pour caler 20 minutes. Alexandre, GetReward</p></div>
+  <h2>La même chose sur vos dossiers ?</h2>
+  <p class="sub">Décrivez-moi en deux lignes la tâche qui revient chaque semaine chez vous. Je vous réponds par écrit sous 24 h ouvrées. Le premier échange est gratuit.</p>
+  <a class="cta" href="/?d=expert-comptable#contact">Parler de mon cabinet</a>
  </div>
 </section>
 
@@ -155,7 +141,7 @@ footer{text-align:center;font-size:.9rem;color:var(--muted);padding:24px 16px 40
 <script>
 // Formulaire, vue de la page et lecture de la vidéo : script Google des démos (onglet « Démos » du Sheet « Prospection GetReward »).
 // ?test=1 note la visite et le formulaire sous « test-expert-comptable » (envoi de contrôle avant livraison).
-GRForm(/[?&]test=1/.test(location.search) ? 'test-expert-comptable' : 'expert-comptable');
+GRPing('vue', /[?&]test=1/.test(location.search) ? 'test-expert-comptable' : 'expert-comptable'); GRVideo(/[?&]test=1/.test(location.search) ? 'test-expert-comptable' : 'expert-comptable');
 </script>
 </body>
 </html>
