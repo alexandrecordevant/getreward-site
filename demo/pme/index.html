@@ -172,5 +172,6 @@ document.querySelectorAll('.item input').forEach(function (c) { c.addEventListen
 document.querySelectorAll('.reveal').forEach(function (b) { b.addEventListener('click', function () { var m = b.nextElementSibling; m.hidden = !m.hidden; b.setAttribute('aria-expanded', String(!m.hidden)); b.textContent = m.hidden ? 'Voir le message préparé' : 'Masquer le message'; }); });
 GRPing('vue', /[?&]test=1/.test(location.search) ? 'test-pme' : 'pme'); GRVideo(/[?&]test=1/.test(location.search) ? 'test-pme' : 'pme');
 </script>
+<!-- Cloudflare Web Analytics (sans cookie) --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f8dab725026944d98ac92eed00c4f36e"}'></script>
 </body>
 </html>
