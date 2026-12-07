@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposition NB Expertise · GetReward</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F6F7F4,#0f1714);--surface:light-dark(#fff,#16211d);--ink:light-dark(#14201B,#e6ece9);--muted:light-dark(#55635D,#9fb0a8);--line:light-dark(#D9DFD9,#2a3832);--accent:light-dark(#0B6E55,#4cc3a0);--accent-soft:light-dark(#e2f0eb,#173229);--red:light-dark(#b3361f,#f08a73);--red-soft:light-dark(#f7e1dc,#3a201a)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding-block:clamp(28px,4vw,56px)}
+h1,h2{font-family:"Bricolage Grotesque","Public Sans",sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}
+h1.name{font-size:clamp(44px,8vw,76px);color:var(--accent)}
+.sub{font-family:"Bricolage Grotesque","Public Sans",sans-serif;font-weight:700;font-size:clamp(22px,3vw,30px);line-height:1.15;letter-spacing:-.01em;margin-top:10px;max-width:30ch}
+h2{font-size:clamp(24px,3vw,30px);margin-bottom:16px}
+p{margin:0 0 12px;max-width:68ch}
+.top{background:var(--surface);border-bottom:1px solid var(--line)}
+.who{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--muted);font-size:14px;margin-bottom:28px}
+.who b{color:var(--accent)}
+.lead{font-size:18px;margin-top:16px}
+.lead strong{color:var(--accent)}
+.fig{margin-top:28px;border:1px solid var(--line);border-radius:10px;padding:20px;background:var(--bg)}
+.fig h3{margin:0 0 4px;font-size:17px}
+.fig .note{color:var(--muted);font-size:14px;margin:0 0 18px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;align-items:center;margin-bottom:14px}
+.row .lab{font-weight:600;font-size:15px}
+.row .lab small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.track{position:relative;height:44px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/24))}
+.bar{height:100%;background:var(--red);border-radius:0 6px 6px 0;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;color:#fff;font-weight:700;white-space:nowrap;font-size:15px}
+.bar.short{background:var(--accent)}
+.axis{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;color:var(--muted);font-size:13px}
+.axis div:last-child{display:flex;justify-content:space-between}
+.gain{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.gain div{font-size:14px;color:var(--muted)}
+.gain b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(26px,4vw,34px);color:var(--ink);white-space:nowrap}
+.gain .up b{color:var(--accent)}
+nav.scroll{display:flex;gap:18px;overflow-x:auto;padding:12px 0;font-size:14px;border-bottom:1px solid var(--line)}
+nav.scroll a{flex:none;color:var(--accent);text-decoration:none;font-weight:600}
+nav.scroll a:hover,nav.scroll a:focus-visible{text-decoration:underline}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;background:var(--bg);z-index:2}}
+.needs{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px;padding:0;margin:0;list-style:none}
+.needs li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.needs b{display:block;margin-bottom:2px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);font-size:15px}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600;background:var(--bg)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.lot{font-weight:700;white-space:nowrap}
+.free{color:var(--accent);font-weight:700}
+s{color:var(--muted)}
+tfoot td{font-weight:700;background:var(--accent-soft)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px}
+.card h3{margin:0 0 8px;font-size:17px}
+.card .big{font-family:"Bricolage Grotesque",sans-serif;font-size:30px;font-weight:700;white-space:nowrap}
+.card .big span{font-size:16px;font-family:"Public Sans",sans-serif;font-weight:600;color:var(--muted)}
+ul.plain{margin:0;padding-left:1.1em}
+ul.plain li{margin-bottom:6px}
+.steps{list-style:none;margin:0;padding:0;border-left:2px solid var(--accent)}
+.steps li{position:relative;padding:0 0 18px 22px}
+.steps li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.steps .when{font-weight:700;color:var(--accent);white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.chips li{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:14px}
+.warn{background:var(--red-soft);border-radius:8px;padding:12px 16px;font-size:14px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer a{color:var(--accent)}
+@media(max-width:600px){
+.row,.axis{grid-template-columns:minmax(0,1fr)}
+.axis div:first-child{display:none}
+.row{gap:4px}
+table{font-size:13px}
+th,td{padding:8px 6px}
+.stack thead{display:none}
+.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}
+.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 8px}
+.stack td::before{content:attr(data-l);color:var(--muted);font-weight:600;flex:none}
+.stack td.n{text-align:right}
+}
+@media(prefers-reduced-motion:no-preference){.bar{animation:grow .9s ease-out both}@keyframes grow{from{width:0!important}}}
+</style>
+</head>
+<body>
+
+<header class="top band">
+<div class="wrap">
+<div class="who"><span><b>GetReward</b> · Intégration IA, conduite de projet</span><span>Proposition indicative pour NB Expertise · décembre 2026</span></div>
+<h1 class="name">NB Expertise</h1>
+<p class="sub">Passer à Pennylane en quelques mois, pas en deux ans, et automatiser le quotidien du cabinet.</p>
+<p class="lead">Les outils que vous voulez quitter coûtent environ <strong>4 k€ par mois</strong>. Je vous propose un outil qui migre tous vos dossiers MEG d'un seul lancement, puis des outils qui allègent le quotidien : veille URSSAF et impots.gouv, suivi client partagé, tableau de bord du matin.</p>
+<p class="lead">Chaque matin, les messages des portails, les dossiers à traiter et les rendez-vous sont déjà prêts : l'équipe passe moins de temps à chercher et plus de temps à conseiller.</p>
+
+<div class="fig" aria-label="Coût des outils à quitter selon la durée de la migration">
+<h3>Ce que coûtent les outils en rouge jusqu'à la fin de la migration</h3>
+<p class="note">DEXT, Compta expert / ACD-DIA, MEG et Expensya : 49 k€ par an d'après votre carte des outils. Estimation brute, avant la hausse éventuelle de Pennylane et sous réserve des préavis.</p>
+<div class="row"><div class="lab">Migration en 24 mois<small>votre prévision actuelle</small></div><div class="track"><div class="bar" style="width:100%">≈ 98 k€</div></div></div>
+<div class="row"><div class="lab">Migration en 9 mois<small>avec l'outil de migration</small></div><div class="track"><div class="bar short" style="width:37.5%">≈ 37 k€</div></div></div>
+<div class="axis"><div></div><div><span>0</span><span>6 mois</span><span>12 mois</span><span>18 mois</span><span>24 mois</span></div></div>
+<div class="gain">
+<div class="up"><b>≈ 61 k€</b>d'abonnements évités (estimation)</div>
+<div><b>4 390 €</b>premier devis : migration, kit client, veille</div>
+<div><b>&lt; 2 mois</b>d'abonnements évités pour le rembourser</div>
+</div>
+</div>
+</div>
+</header>
+
+<div class="wrap">
+<nav class="scroll" aria-label="Sections">
+<a href="#besoins">Vos besoins</a><a href="#lots">Les lots et les prix</a><a href="#pilote">Conditions pilote</a><a href="#securite">Données</a><a href="#calendrier">Calendrier</a><a href="#suite">Ce qu'il me faut</a>
+</nav>
+</div>
+
+<main class="wrap">
+
+<section class="band" id="besoins">
+<h2>Ce que j'ai retenu de notre rendez-vous</h2>
+<ul class="needs">
+<li><b>Migrer de MEG vers Pennylane</b>Aujourd'hui dossier par dossier, avec un Excel de conversion. Prévu sur 2 ans.</li>
+<li><b>Récupérer les messages URSSAF et impots.gouv</b>Sur tous les dossiers, sans tout ouvrir à la main.</li>
+<li><b>Remplacer l'Excel de suivi client</b>Une application partagée, un accès par personne.</li>
+<li><b>Un récap chaque matin</b>Les dossiers à traiter et des rendez-vous déjà préparés.</li>
+<li><b>Le site internet</b>Aujourd'hui confié à une agence de communication.</li>
+</ul>
+</section>
+
+<section class="band" id="lots">
+<h2>Les lots et les prix</h2>
+<p>Chaque lot se commande seul. La mise en place se paie une fois. La maintenance couvre les changements de Pennylane, de MEG et des portails, la sécurité, les petites évolutions et vos questions (réponse sous 48 h, jusqu'à 2 h par mois). Garantie de 3 mois à chaque livraison.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Lot</th><th>Ce que ça fait</th><th class="n">Mise en place</th><th class="n">Maintenance / an</th></tr></thead>
+<tbody>
+<tr><td class="lot">0. Diagnostic</td><td>Questionnaire, synthèse chiffrée, devis.</td><td class="n"><s>500 €</s> <span class="free">offert</span></td><td class="n">–</td></tr>
+<tr><td class="lot">0 bis. Cerveau du cabinet</td><td>Un seul endroit pour qui vous êtes, vos règles et où vous en êtes. Les outils y prennent le ton du cabinet (mails, relances, site).</td><td class="n">inclus</td><td class="n">inclus</td></tr>
+<tr><td class="lot">1. Migration en masse</td><td>Un lancement pour tous les dossiers : export MEG, conversion, import par l'API Pennylane, contrôle des totaux et des doublons, rapport des écarts.<small>Création des dossiers Pennylane semi-automatique : un robot pré-remplit, le collaborateur relit et valide. Sous réserve des conditions d'utilisation de Pennylane ; sinon, une liste guidée.</small></td><td class="n">2 900 €</td><td class="n">–</td></tr>
+<tr><td class="lot">1 bis. Kit de migration pour vos clients</td><td><b>Aider chaque client à passer sur Pennylane seul et simplement, sans appeler le cabinet.</b> Mail d'annonce, une page par client, 4 actions guidées (invitation, banque, plateforme de facturation électronique, application mobile), relances automatiques, et un suivi pour le cabinet : qui a fini, qui bloque.</td><td class="n">990 €</td><td class="n">–</td></tr>
+<tr><td class="lot">2. Veille URSSAF et impots.gouv</td><td>Chaque jour, messages et pièces des deux messageries pour tous les dossiers, rangés et classés par urgence.<small>Pour comparer : les applications du marché coûtent 689 € HT par an et par poste.</small></td><td class="n">500 €</td><td class="n">390 €</td></tr>
+<tr><td class="lot">3. Suivi client</td><td>L'Excel devient une application web, votre CRM interne à votre image : un accès par personne, droits par rôle, échéances, historique, alertes de retard.<small>Sécurité incluse : double authentification obligatoire, hébergement en Europe, données chiffrées, journal des accès, sauvegardes. Prix selon la taille de l'application et ce qu'elle contient.</small></td><td class="n">à partir de<br>1 900 €</td><td class="n">à partir de<br>690 €</td></tr>
+<tr><td class="lot">4. Tableau de bord et rendez-vous</td><td>Une vue générale du cabinet, un récap chaque matin pour chacun, une fiche prête avant chaque rendez-vous client.</td><td class="n">1 900 €</td><td class="n">990 €</td></tr>
+<tr><td class="lot">4 bis. Revue de production</td><td>Chaque matin, sur tous les dossiers Pennylane : reclassements, lettrages et pièces manquantes proposés. Le collaborateur valide, les clients sont relancés.</td><td class="n">1 500 €</td><td class="n">990 €</td></tr>
+<tr><td class="lot">5. Site internet</td><td>Refonte du site vitrine du cabinet.</td><td class="n">1 500 €<small class="free">offert avec les lots 1 à 4 bis</small></td><td class="n">inclus</td></tr>
+</tbody>
+<tfoot><tr><td>Pack maintenance</td><td>Lots 2 à 4 bis et site. Pris séparément : 3 060 € par an.</td><td class="n"></td><td class="n">2 490 €</td></tr></tfoot>
+</table>
+</div>
+<p style="margin-top:12px;color:var(--muted);font-size:14px">Prix HT, TVA 20 % en plus. Indicatifs : ils seront confirmés après le questionnaire. Les abonnements tiers (Pennylane, hébergement, API d'IA, environ 20 à 60 € par mois) sont payés directement par le cabinet.</p>
+</section>
+
+<section class="band" id="pilote">
+<h2>Conditions de cabinet pilote</h2>
+<div class="cols">
+<div class="card"><h3>Devis 1, dès décembre</h3><div class="big">4 390 € <span>HT</span></div><p>Cerveau, migration en masse, kit client, veille URSSAF et impots.gouv. Puis 390 € HT par an pour la veille.</p></div>
+<div class="card"><h3>Devis 2, après la migration</h3><div class="big">5 300 € <span>HT</span></div><p>Suivi client, tableau de bord et rendez-vous, revue de production. Le site est alors offert.</p></div>
+<div class="card"><h3>Maintenance au prix pilote</h3><div class="big">1 490 € <span>HT / an</span></div><p>Au lieu de 2 490 €, garanti 2 ans, sans engagement. Facturée en début d'année.</p></div>
+</div>
+<p style="margin-top:16px">En échange : GetReward reste propriétaire des outils et vous en avez l'usage illimité ; vous acceptez d'être cité comme cabinet pilote, avec un texte que vous validez, et nous faisons un bilan chiffré à 3 mois.</p>
+</section>
+
+<section class="band" id="securite">
+<h2>Vos données restent chez vous</h2>
+<div class="cols">
+<ul class="plain">
+<li><b>Migration sans IA.</b> Des scripts font la conversion : même fichier, même résultat. Les données des clients ne passent jamais par une IA.</li>
+<li><b>Tout tourne sur vos postes ou vos comptes.</b> Aucun mot de passe n'est stocké chez GetReward. Pennylane fonctionne par jetons que vous pouvez révoquer.</li>
+</ul>
+<ul class="plain">
+<li><b>L'IA rédige, le code calcule.</b> Les récaps et les fiches sont rédigés par l'IA ; les chiffres viennent de vos logiciels. L'API utilisée n'entraîne pas ses modèles sur vos données.</li>
+<li><b>Un humain valide.</b> Aucune écriture n'est passée sans validation. Les robots n'ouvrent les portails qu'avec votre saisie du captcha.</li>
+<li><b>RGPD.</b> Un contrat de sous-traitance des données entre le cabinet et GetReward, et l'aide pour mettre à jour votre registre des traitements.</li>
+</ul>
+</div>
+</section>
+
+<section class="band" id="calendrier">
+<h2>Calendrier</h2>
+<ol class="steps">
+<li><span class="when">Cette semaine</span> · Vous remplissez le questionnaire (environ 30 minutes, en plusieurs fois si besoin).</li>
+<li><span class="when">Mi-décembre</span> · Synthèse chiffrée et devis 1.</li>
+<li><span class="when">Fin décembre</span> · Signature, puis test de la migration sur mon propre dossier.</li>
+<li><span class="when">Janvier</span> · 5 dossiers pilotes, puis tout le portefeuille. Kit client envoyé. Veille en service.</li>
+<li><span class="when">Après la migration</span> · Devis 2 : suivi client, tableau de bord, revue de production, site.</li>
+</ol>
+<h3 style="margin:24px 0 10px;font-size:17px">Plus tard, si vous le souhaitez</h3>
+<ul class="chips">
+<li>Communication automatique sur les réseaux</li><li>Échéancier fiscal envoyé aux clients</li><li>Entrée d'un nouveau client et dossier LCB-FT</li><li>Avis CFE, taxes foncières, dettes fiscales</li><li>Contrôle du dépôt des comptes annuels</li><li>Collecte de fin d'exercice</li><li>Tri de la boîte mail du cabinet</li><li>Compte rendu de rendez-vous</li><li>Charte IA et formation de l'équipe</li>
+</ul>
+</section>
+
+<section class="band" id="suite">
+<h2>Ce qu'il me faut pour chiffrer au plus juste</h2>
+<ul class="plain">
+<li>Le questionnaire (lien envoyé par mail).</li>
+<li>Une vidéo Loom de la migration de mon dossier, en commentant les étapes.</li>
+<li>Une copie de votre Excel de conversion MEG → Pennylane.</li>
+<li>Une copie vide de votre Excel de suivi client.</li>
+</ul>
+<p class="warn" style="margin-top:16px">Tous les prix de cette page sont indicatifs. Le devis final dépendra surtout du nombre de dossiers sous MEG et de ce que MEG permet d'exporter.</p>
+</section>
+
+</main>
+
+<footer class="band">
+<div class="wrap">
+<p><b>Alexandre Cordevant · GetReward</b><br>contact@getreward.pro · 06 18 48 79 55 · <a href="https://getreward.pro">getreward.pro</a></p>
+<p>GETREWARD (SARL) · SIREN 853 217 628 · TVA FR18 853 217 628 · 1 rue de l'Aramon, 34680 Saint-Georges-d'Orques</p>
+</div>
+</footer>
+
+<script>
+{for(const c of document.querySelectorAll('.stack td')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const h=c.closest('table').rows[0].cells[i];c.dataset.l=h?h.textContent:''}}
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f8dab725026944d98ac92eed00c4f36e"}'></script>
+</body>
+</html>
