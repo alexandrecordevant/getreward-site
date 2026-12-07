@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Experts-comptables : migration vers Pennylane et revue du matin · GetReward</title>
+<title>Experts-comptables : le cabinet automatisé, le bilan prêt chaque matin · GetReward</title>
 <meta name="description" content="Des outils pour les cabinets d'expertise comptable : migration de tout le portefeuille vers Pennylane, veille URSSAF et impots.gouv, revue de production du matin, tableau de bord et fiche de rendez-vous. Montpellier, Hérault.">
 <link rel="canonical" href="https://getreward.pro/experts-comptables/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://getreward.pro/experts-comptables/">
-<meta property="og:title" content="Experts-comptables : vos dossiers passés en revue avant votre arrivée">
+<meta property="og:title" content="Experts-comptables : chaque matin, le bilan du cabinet est prêt">
 <meta property="og:description" content="Migration de tout le portefeuille vers Pennylane, veille des portails, revue de production du matin, fiche de rendez-vous prête.">
 <meta property="og:image" content="https://getreward.pro/img/partage.png">
 <meta property="og:locale" content="fr_FR">
@@ -73,6 +73,10 @@ nav .btn-fill{padding:11px 18px;min-height:44px}
 .hero{padding-top:72px;padding-bottom:40px;display:flex;flex-direction:column;gap:22px}
 .hero h1{margin:0;font-weight:800;font-size:clamp(34px,5vw,58px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance;max-width:18em}
 .hero .lead{font-size:20px;max-width:38em}
+.pillars{margin:4px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;max-width:900px}
+.pillars li{border-top:3px solid var(--accent);padding-top:12px;display:flex;flex-direction:column;gap:2px}
+.pillars b{font-family:var(--f-display);font-size:20px}
+.pillars span{color:var(--muted);font-size:15px}
 
 /* Outils */
 .outil{padding-top:24px;padding-bottom:24px;scroll-margin-top:16px}
@@ -140,8 +144,13 @@ footer a{color:var(--muted)}
 <main>
 <section class="wrap hero">
  <p class="kicker">Experts-comptables</p>
- <h1>Vos dossiers passés en revue avant votre arrivée. Vos anciens outils arrêtés plus tôt.</h1>
- <p class="lead">J'installe dans les cabinets des outils qui font le travail répétitif autour de votre logiciel comptable : la migration du portefeuille, la lecture des portails, la revue de production du matin et la préparation des rendez-vous. Vous gardez la décision.</p>
+ <h1>Vous arrivez le matin, le bilan du cabinet est prêt. Le travail répétitif est déjà fait.</h1>
+ <p class="lead">Revue des dossiers, messages URSSAF et impots.gouv, pièces manquantes, préparation des rendez-vous, migration vers Pennylane : tout ce qui se répète est automatisé. Votre équipe gagne des heures chaque semaine et garde la décision.</p>
+ <ul class="pillars">
+  <li><b>Automatisé</b><span>Les tâches répétitives tournent seules, chaque matin</span></li>
+  <li><b>Du temps gagné</b><span>Mesuré tâche par tâche, avant et après</span></li>
+  <li><b>Secret professionnel</b><span>Outils installés chez vous, aucun mot de passe chez nous</span></li>
+ </ul>
  <div class="btns">
   <a class="btn btn-fill" href="/?d=expert-comptable#contact">Parler de mon cabinet</a>
   <a class="btn" href="#outils">Voir les outils</a>
@@ -199,7 +208,6 @@ footer a{color:var(--muted)}
    <p class="kicker">Outil 4 · Tableau de bord et rendez-vous</p>
    <h2 id="t-board">Le récap du matin, et la fiche du rendez-vous déjà prête</h2>
    <p class="lead">Un tableau de bord commun au cabinet remplace le tableur de suivi partagé. Chaque collaborateur a son accès et reçoit son récap chaque matin.</p>
-   <a class="btn" href="/demo/expert-comptable/">Voir la démo sur un cabinet fictif</a>
   </div>
   <div class="compare">
    <div class="col before"><span class="lbl">Aujourd'hui</span><ul><li>Un tableur partagé, des versions qui se croisent</li><li>Les échéances suivies de mémoire</li><li>Le rendez-vous préparé en rouvrant le dossier</li><li>L'historique des échanges dispersé dans les mails</li></ul></div>
