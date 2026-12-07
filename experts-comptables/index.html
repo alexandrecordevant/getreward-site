@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Experts-comptables : migration vers Pennylane et revue du matin · GetReward</title>
+<meta name="description" content="Des outils pour les cabinets d'expertise comptable : migration de tout le portefeuille vers Pennylane, veille URSSAF et impots.gouv, revue de production du matin, tableau de bord et fiche de rendez-vous. Montpellier, Hérault.">
+<link rel="canonical" href="https://getreward.pro/experts-comptables/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://getreward.pro/experts-comptables/">
+<meta property="og:title" content="Experts-comptables : vos dossiers passés en revue avant votre arrivée">
+<meta property="og:description" content="Migration de tout le portefeuille vers Pennylane, veille des portails, revue de production du matin, fiche de rendez-vous prête.">
+<meta property="og:image" content="https://getreward.pro/img/partage.png">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B6E55">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Outils IA et automatisation pour cabinets d'expertise comptable",
+  "serviceType": "Automatisation pour cabinets d'expertise comptable",
+  "url": "https://getreward.pro/experts-comptables/",
+  "provider": {"@id": "https://getreward.pro/#entreprise"},
+  "areaServed": [
+    {"@type": "AdministrativeArea", "name": "Hérault"},
+    {"@type": "Country", "name": "France"}
+  ],
+  "audience": {"@type": "BusinessAudience", "audienceType": "Cabinets d'expertise comptable"}
+}
+</script>
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Même charte que l'accueil (index.html) */
+:root{
+  --bg:#F6F7F4; --surface:#FFFFFF; --ink:#14201B; --text:#3D4A44; --muted:#55635D; --soft:#6C7A74; --line:#D9DFD9; --rule:#C5CEC8;
+  --accent:#0B6E55; --dark:#14201B; --on-dark:#F1F4F1; --on-dark-2:#D5DDD8; --on-dark-3:#B9C4BE;
+  --f-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Public Sans",ui-sans-serif,system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--f-body)}
+a{color:var(--ink)} a:hover{color:var(--accent)}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+@media(min-width:720px){.wrap{padding-left:32px;padding-right:32px}}
+h1,h2{font-family:var(--f-display)}
+h2{margin:0;font-weight:700;font-size:clamp(26px,3.3vw,36px);line-height:1.12;text-wrap:balance}
+p{margin:0}
+.kicker{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.lead{color:var(--text)}
+.btn{display:inline-block;text-decoration:none;font-weight:700;padding:13px 20px;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink);align-self:flex-start;min-height:48px}
+.btn:hover{background:var(--ink);color:#fff}
+.btn-fill{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-fill:hover{background:#085A45;border-color:#085A45;color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+
+header{border-bottom:1px solid var(--line)}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px}
+.brand{display:flex;flex-direction:column;gap:2px;text-decoration:none}
+.brand b{font-family:var(--f-display);font-weight:800;font-size:22px;line-height:1}
+.brand span{font-size:13px;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;font-size:15px;font-weight:600}
+nav a{text-decoration:none}
+nav .btn-fill{padding:11px 18px;min-height:44px}
+
+.hero{padding-top:72px;padding-bottom:40px;display:flex;flex-direction:column;gap:22px}
+.hero h1{margin:0;font-weight:800;font-size:clamp(34px,5vw,58px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance;max-width:18em}
+.hero .lead{font-size:20px;max-width:38em}
+
+/* Outils */
+.outil{padding-top:24px;padding-bottom:24px;scroll-margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(24px,4vw,40px);display:flex;flex-wrap:wrap;gap:40px}
+.card .intro{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.card .compare{flex:999 1 460px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:24px}
+.col{display:flex;flex-direction:column;gap:10px}
+.col .lbl{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.col .lbl.new{color:var(--accent)}
+.col ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.col.before ul{color:var(--muted)}
+.note{font-size:15px;color:var(--muted)}
+
+/* Sections */
+.section{padding-top:72px;padding-bottom:24px;display:flex;flex-direction:column;gap:28px}
+.grid{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:6px}
+.box h3,.step h3{margin:0;font-size:19px;line-height:1.3}
+.box p,.step p{color:var(--text)}
+.steps{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.step{border-top:3px solid var(--accent);padding-top:16px;display:flex;flex-direction:column;gap:6px}
+.data{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px 40px}
+.data ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;color:var(--text)}
+.data ul b{color:var(--ink)}
+
+/* Qui */
+.dark{background:var(--dark);color:var(--on-dark);margin-top:72px}
+.dark a{color:var(--on-dark)}
+.qui{padding-top:72px;padding-bottom:72px;display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.qui figure{margin:0;flex:0 1 220px;min-width:0}
+.qui img{display:block;width:100%;max-width:220px;aspect-ratio:1/1;object-fit:cover;border-radius:14px}
+.qui .txt{flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.qui .txt p{color:var(--on-dark-2);max-width:38em}
+
+/* Contact */
+.cta{padding-top:72px;padding-bottom:80px}
+.contact{background:var(--accent);color:#fff;border-radius:18px;padding:clamp(24px,5vw,56px);display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between}
+.contact .intro{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.contact a{color:#fff}
+.contact .btn{border-color:#fff;color:#fff}
+.contact .btn:hover{background:#fff;color:var(--accent)}
+.contact .btn-dark{background:var(--dark);border-color:var(--dark)}
+.contact .btn-dark:hover{background:#000;border-color:#000;color:#fff}
+.coords{font-weight:600}
+
+footer{border-top:1px solid var(--line)}
+footer .wrap{padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted)}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap top">
+  <a class="brand" href="/"><b>GetReward</b><span>Outils pour cabinets d'expertise comptable · Montpellier</span></a>
+  <nav aria-label="Navigation principale">
+   <a href="#outils">Les outils</a>
+   <a href="#methode">La méthode</a>
+   <a href="#donnees">Vos données</a>
+   <a class="btn btn-fill" href="/?d=expert-comptable#contact">Parler de mon cabinet</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<section class="wrap hero">
+ <p class="kicker">Experts-comptables</p>
+ <h1>Vos dossiers passés en revue avant votre arrivée. Vos anciens outils arrêtés plus tôt.</h1>
+ <p class="lead">J'installe dans les cabinets des outils qui font le travail répétitif autour de votre logiciel comptable : la migration du portefeuille, la lecture des portails, la revue de production du matin et la préparation des rendez-vous. Vous gardez la décision.</p>
+ <div class="btns">
+  <a class="btn btn-fill" href="/?d=expert-comptable#contact">Parler de mon cabinet</a>
+  <a class="btn" href="#outils">Voir les outils</a>
+ </div>
+</section>
+
+<section id="outils" class="wrap outil" aria-labelledby="t-migration">
+ <div class="card">
+  <div class="intro">
+   <p class="kicker">Outil 1 · Migration</p>
+   <h2 id="t-migration">Tout le portefeuille migré vers Pennylane, en un lancement</h2>
+   <p class="lead">Chaque mois passé avec deux logiciels coûte deux abonnements. L'outil migre les dossiers par lots, et un kit guide vos clients dans leurs propres démarches.</p>
+   <p class="note">Premier logiciel de départ traité : MEG. Autres logiciels sur demande. Les PME devront émettre des factures électroniques au 1<sup>er</sup> septembre 2027 : mieux vaut avoir migré avant.</p>
+  </div>
+  <div class="compare">
+   <div class="col before"><span class="lbl">Aujourd'hui</span><ul><li>Export depuis l'ancien logiciel, dossier par dossier</li><li>Correspondances refaites à la main dans un tableur</li><li>Import et vérification, un client à la fois</li><li>Chaque client à relancer pour sa banque et ses accès</li></ul></div>
+   <div class="col"><span class="lbl new">Avec l'outil</span><ul><li>Export, conversion et import de tous les dossiers en un lancement</li><li>Rapport des écarts : totaux, doublons, comptes inconnus</li><li>Une page par client avec ses actions à faire, et des relances automatiques</li><li>Un tableau : qui a fini, qui bloque, qui appeler</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="wrap outil" aria-labelledby="t-veille">
+ <div class="card">
+  <div class="intro">
+   <p class="kicker">Outil 2 · Veille des portails</p>
+   <h2 id="t-veille">Les messages URSSAF et impots.gouv relevés chaque matin</h2>
+   <p class="lead">Plus besoin d'ouvrir chaque espace client. Les messages et leurs pièces de tout le portefeuille arrivent rangés dans le bon dossier.</p>
+   <p class="note">L'outil tourne sur un poste de votre cabinet, avec vos accès. Votre collaborateur saisit lui-même les codes de sécurité demandés par les portails.</p>
+  </div>
+  <div class="compare">
+   <div class="col before"><span class="lbl">Aujourd'hui</span><ul><li>Se connecter à chaque messagerie sécurisée</li><li>Télécharger et renommer les pièces jointes</li><li>Repérer à la main ce qui est nouveau</li><li>Un message important vu trop tard</li></ul></div>
+   <div class="col"><span class="lbl new">Avec l'outil</span><ul><li>Messages et pièces récupérés pour tous les dossiers</li><li>Fichiers renommés et rangés par client</li><li>Classement par impôt, urgence et action à faire</li><li>Les nouveautés en tête du récap du matin</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="wrap outil" aria-labelledby="t-revue">
+ <div class="card">
+  <div class="intro">
+   <p class="kicker">Outil 3 · Revue de production</p>
+   <h2 id="t-revue">Chaque matin, tous les dossiers passés en revue</h2>
+   <p class="lead">L'outil parcourt les dossiers Pennylane et prépare le travail. Vos règles décident ; le collaborateur valide avant toute écriture.</p>
+   <p class="note">Même entrée, même résultat : la revue suit des règles écrites avec vous. L'IA n'intervient que pour proposer un compte sur un cas inconnu.</p>
+  </div>
+  <div class="compare">
+   <div class="col before"><span class="lbl">Aujourd'hui</span><ul><li>Ouvrir les dossiers un par un</li><li>Reclasser les mêmes écritures chaque mois</li><li>Chercher les transactions sans justificatif</li><li>Écrire les relances de pièces client par client</li></ul></div>
+   <div class="col"><span class="lbl new">Avec l'outil</span><ul><li>Transactions non rapprochées repérées sur tout le portefeuille</li><li>Reclassements et lettrages proposés, à valider</li><li>Liste des pièces manquantes par client</li><li>Relance envoyée au client après votre accord</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="wrap outil" aria-labelledby="t-board">
+ <div class="card">
+  <div class="intro">
+   <p class="kicker">Outil 4 · Tableau de bord et rendez-vous</p>
+   <h2 id="t-board">Le récap du matin, et la fiche du rendez-vous déjà prête</h2>
+   <p class="lead">Un tableau de bord commun au cabinet remplace le tableur de suivi partagé. Chaque collaborateur a son accès et reçoit son récap chaque matin.</p>
+   <a class="btn" href="/demo/expert-comptable/">Voir la démo sur un cabinet fictif</a>
+  </div>
+  <div class="compare">
+   <div class="col before"><span class="lbl">Aujourd'hui</span><ul><li>Un tableur partagé, des versions qui se croisent</li><li>Les échéances suivies de mémoire</li><li>Le rendez-vous préparé en rouvrant le dossier</li><li>L'historique des échanges dispersé dans les mails</li></ul></div>
+   <div class="col"><span class="lbl new">Avec l'outil</span><ul><li>Dossiers par statut, échéances, retards, charge par collaborateur</li><li>Récap du matin : messages des portails, anomalies, rendez-vous du jour</li><li>Fiche de rendez-vous : chiffres clés, points ouverts, questions à poser</li><li>Un accès par personne, des droits par rôle</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="wrap section" aria-labelledby="t-cerveau">
+ <h2 id="t-cerveau">Un socle commun : le cerveau du cabinet</h2>
+ <ul class="grid">
+  <li class="box"><h3>Qui vous êtes</h3><p>Vos services, votre équipe, votre ton. Les mails aux clients sonnent comme votre cabinet.</p></li>
+  <li class="box"><h3>Vos règles</h3><p>Vos procédures, votre lettre de mission, vos modèles, vos règles de sécurité.</p></li>
+  <li class="box"><h3>Où vous en êtes</h3><p>Votre portefeuille, vos échéances, vos projets, tenus à jour par le tableau de bord.</p></li>
+ </ul>
+</section>
+
+<section id="methode" class="wrap section" aria-labelledby="t-methode">
+ <h2 id="t-methode">La méthode : automatiser en dernier</h2>
+ <p class="lead" style="max-width:40em">Le diagnostic passe vos outils et vos tâches au crible, dans cet ordre. On n'automatise que ce qui a survécu aux quatre premières étapes.</p>
+ <ol class="grid steps">
+  <li class="step"><h3>1. Questionner</h3><p>Qui exige cette tâche, et pourquoi ?</p></li>
+  <li class="step"><h3>2. Supprimer</h3><p>Les abonnements et les étapes sans besoin prouvé.</p></li>
+  <li class="step"><h3>3. Simplifier</h3><p>Une seule saisie, un seul outil de suivi.</p></li>
+  <li class="step"><h3>4. Accélérer</h3><p>Raccourcir les délais, à commencer par la migration.</p></li>
+  <li class="step"><h3>5. Automatiser</h3><p>Seulement ce qui reste, avec un gain chiffré.</p></li>
+ </ol>
+</section>
+
+<section id="donnees" class="wrap section" aria-labelledby="t-donnees">
+ <h2 id="t-donnees">Vos données et le secret professionnel</h2>
+ <div class="data">
+  <ul>
+   <li><b>Tout tourne chez vous.</b> Les outils sont installés sur vos postes ou sur vos propres comptes. GetReward ne garde aucun mot de passe.</li>
+   <li><b>La migration n'envoie rien à une IA.</b> Ce sont des programmes à règles fixes, qui donnent toujours le même résultat.</li>
+  </ul>
+  <ul>
+   <li><b>Quand une IA rédige</b> (récap, fiche de rendez-vous), elle passe par une offre professionnelle sans entraînement sur vos données.</li>
+   <li><b>Rien ne part sans vous.</b> Les écritures, les relances et les mails attendent la validation d'un collaborateur.</li>
+  </ul>
+ </div>
+</section>
+
+<section class="dark" aria-labelledby="t-qui">
+ <div class="wrap qui">
+  <figure><img src="/img/alexandre-cordevant.jpg" alt="Portrait d'Alexandre Cordevant" width="220" height="220" loading="lazy"></figure>
+  <div class="txt">
+   <h2 id="t-qui">Un développeur, pas une agence</h2>
+   <p>Alexandre Cordevant, fondateur de GetReward, près de Montpellier. 25 ans d'informatique. Tech lead en cybersécurité pour une grande banque, où je gère les identités et les accès.</p>
+   <p>Je me consacre aux cabinets d'expertise comptable. Un premier cabinet de l'Hérault est en diagnostic : ses résultats chiffrés seront publiés ici, avec son accord.</p>
+  </div>
+ </div>
+</section>
+
+<section class="wrap cta" aria-labelledby="t-contact">
+ <div class="contact">
+  <div class="intro">
+   <h2 id="t-contact">Combien de dossiers vous reste-t-il à migrer ?</h2>
+   <p>Le premier échange est gratuit : 30 minutes pour voir quels outils servent votre cabinet. Chaque outil est ensuite chiffré au forfait, avec une maintenance à l'année, sans engagement.</p>
+   <p class="coords"><a href="mailto:contact@getreward.pro">contact@getreward.pro</a> · <a href="tel:+33618487955">06 18 48 79 55</a></p>
+  </div>
+  <a class="btn btn-dark" href="/?d=expert-comptable#contact">Parler de mon cabinet</a>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <span>GetReward · SARL GETREWARD · Alexandre Cordevant</span>
+  <span>Saint-Georges-d'Orques, Hérault · <a href="/mentions-legales/">Mentions légales et confidentialité</a></span>
+ </div>
+</footer>
+
+<script src="/demo/board.js?v=20261201"></script>
+<script>
+// Pas de formulaire ici : un seul formulaire, sur l'accueil (?d=expert-comptable préselectionne le métier).
+// On note seulement la vue de la page dans le script Google des démos ; ?test=1 la range sous « test-comptables ».
+GRPing('vue', /[?&]test=1/.test(location.search) ? 'test-comptables' : 'page-comptables');
+</script>
+<!-- Cloudflare Web Analytics (sans cookie) --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f8dab725026944d98ac92eed00c4f36e"}'></script>
+</body>
+</html>
