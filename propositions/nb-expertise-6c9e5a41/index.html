@@ -55,6 +55,10 @@ th{font-size:13px;color:var(--muted);font-weight:600;background:var(--bg)}
 td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 td small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
 .lot{font-weight:700;white-space:nowrap}
+.lot small{font-weight:400;white-space:normal}
+.sub strong{display:block}
+.sub span{display:block;font-size:.72em;font-weight:600;margin-top:8px;max-width:40ch}
+.fig .moral{margin:16px 0 0;font-weight:600;color:var(--accent)}
 .free{color:var(--accent);font-weight:700}
 s{color:var(--muted)}
 tfoot td{font-weight:700;background:var(--accent-soft)}
@@ -85,6 +89,8 @@ th,td{padding:8px 6px}
 .stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 8px}
 .stack td::before{content:attr(data-l);color:var(--muted);font-weight:600;flex:none}
 .stack td.n{text-align:right}
+.stack td:not(.n){display:block;white-space:normal}
+.stack td:not(.n)::before{display:block;margin-bottom:2px}
 }
 @media(prefers-reduced-motion:no-preference){.bar{animation:grow .9s ease-out both}@keyframes grow{from{width:0!important}}}
 </style>
@@ -95,9 +101,9 @@ th,td{padding:8px 6px}
 <div class="wrap">
 <div class="who"><span><b>GetReward</b> · Intégration IA, conduite de projet</span><span>Proposition indicative pour NB Expertise · décembre 2026</span></div>
 <h1 class="name">NB Expertise</h1>
-<p class="sub">Passer à Pennylane en quelques mois, pas en deux ans, et automatiser le quotidien du cabinet.</p>
-<p class="lead">Les outils que vous voulez quitter coûtent environ <strong>4 k€ par mois</strong>. Je vous propose un outil qui migre tous vos dossiers MEG d'un seul lancement, puis des outils qui allègent le quotidien : veille URSSAF et impots.gouv, suivi client partagé, tableau de bord du matin.</p>
-<p class="lead">Chaque matin, les messages des portails, les dossiers à traiter et les rendez-vous sont déjà prêts : l'équipe passe moins de temps à chercher et plus de temps à conseiller.</p>
+<p class="sub"><strong>Un temps d'avance pour NB Expertise.</strong><span>Pennylane en quelques mois, pas en deux ans. Le quotidien automatisé, l'équipe libérée pour le conseil.</span></p>
+<p class="lead">Les outils que vous voulez quitter coûtent environ <strong>4 k€ par mois</strong>. Je vous propose un outil qui migre tous vos dossiers MEG d'un seul lancement, puis des outils qui allègent le quotidien : relève des messageries URSSAF et impots.gouv, suivi des missions partagé, tableau de bord du matin.</p>
+<p class="lead">Chaque matin, les courriers et avis des espaces professionnels, les dossiers à traiter et les rendez-vous sont déjà prêts : l'équipe passe moins de temps à chercher et plus de temps à la mission de conseil.</p>
 
 <div class="fig" aria-label="Coût des outils à quitter selon la durée de la migration">
 <h3>Ce que coûtent les outils en rouge jusqu'à la fin de la migration</h3>
@@ -107,9 +113,10 @@ th,td{padding:8px 6px}
 <div class="axis"><div></div><div><span>0</span><span>6 mois</span><span>12 mois</span><span>18 mois</span><span>24 mois</span></div></div>
 <div class="gain">
 <div class="up"><b>≈ 61 k€</b>d'abonnements évités (estimation)</div>
-<div><b>4 390 €</b>premier devis : migration, kit client, veille</div>
+<div><b>4 390 €</b>premier devis : reprise des dossiers, kit client, relève des messageries</div>
 <div><b>&lt; 2 mois</b>d'abonnements évités pour le rembourser</div>
 </div>
+<p class="moral">Des heures de saisie rendues à la mission de conseil.</p>
 </div>
 </div>
 </header>
@@ -126,28 +133,28 @@ th,td{padding:8px 6px}
 <h2>Ce que j'ai retenu de notre rendez-vous</h2>
 <ul class="needs">
 <li><b>Migrer de MEG vers Pennylane</b>Aujourd'hui dossier par dossier, avec un Excel de conversion. Prévu sur 2 ans.</li>
-<li><b>Récupérer les messages URSSAF et impots.gouv</b>Sur tous les dossiers, sans tout ouvrir à la main.</li>
-<li><b>Remplacer l'Excel de suivi client</b>Une application partagée, un accès par personne.</li>
-<li><b>Un récap chaque matin</b>Les dossiers à traiter et des rendez-vous déjà préparés.</li>
+<li><b>Relever les messageries URSSAF et impots.gouv</b>Sur tous les dossiers, sans tout ouvrir à la main.</li>
+<li><b>Remplacer l'Excel de suivi client</b>Une application partagée pour suivre les missions et les obligations déclaratives, un accès par personne.</li>
+<li><b>Un récap chaque matin</b>Les dossiers à traiter et des rendez-vous bilan déjà préparés.</li>
 <li><b>Le site internet</b>Aujourd'hui confié à une agence de communication.</li>
 </ul>
 </section>
 
 <section class="band" id="lots">
 <h2>Les lots et les prix</h2>
-<p>Chaque lot se commande seul. La mise en place se paie une fois. La maintenance couvre les changements de Pennylane, de MEG et des portails, la sécurité, les petites évolutions et vos questions (réponse sous 48 h, jusqu'à 2 h par mois). Garantie de 3 mois à chaque livraison.</p>
+<p>Chaque lot se commande seul. La mise en place se paie une fois. La maintenance couvre les changements de Pennylane, de MEG et des espaces professionnels, la sécurité, les petites évolutions et vos questions (réponse sous 48 h, jusqu'à 2 h par mois). Garantie de 3 mois à chaque livraison.</p>
 <div class="scroll">
 <table class="stack">
 <thead><tr><th>Lot</th><th>Ce que ça fait</th><th class="n">Mise en place</th><th class="n">Maintenance / an</th></tr></thead>
 <tbody>
 <tr><td class="lot">0. Diagnostic</td><td>Questionnaire, synthèse chiffrée, devis.</td><td class="n"><s>500 €</s> <span class="free">offert</span></td><td class="n">–</td></tr>
 <tr><td class="lot">0 bis. Cerveau du cabinet</td><td>Un seul endroit pour qui vous êtes, vos règles et où vous en êtes. Les outils y prennent le ton du cabinet (mails, relances, site).</td><td class="n">inclus</td><td class="n">inclus</td></tr>
-<tr><td class="lot">1. Migration en masse</td><td>Un lancement pour tous les dossiers : export MEG, conversion, import par l'API Pennylane, contrôle des totaux et des doublons, rapport des écarts.<small>Création des dossiers Pennylane semi-automatique : un robot pré-remplit, le collaborateur relit et valide. Sous réserve des conditions d'utilisation de Pennylane ; sinon, une liste guidée.</small></td><td class="n">2 900 €</td><td class="n">–</td></tr>
-<tr><td class="lot">1 bis. Kit de migration pour vos clients</td><td><b>Aider chaque client à passer sur Pennylane seul et simplement, sans appeler le cabinet.</b> Mail d'annonce, une page par client, 4 actions guidées (invitation, banque, plateforme de facturation électronique, application mobile), relances automatiques, et un suivi pour le cabinet : qui a fini, qui bloque.</td><td class="n">990 €</td><td class="n">–</td></tr>
-<tr><td class="lot">2. Veille URSSAF et impots.gouv</td><td>Chaque jour, messages et pièces des deux messageries pour tous les dossiers, rangés et classés par urgence.<small>Pour comparer : les applications du marché coûtent 689 € HT par an et par poste.</small></td><td class="n">500 €</td><td class="n">390 €</td></tr>
-<tr><td class="lot">3. Suivi client</td><td>L'Excel devient une application web, votre CRM interne à votre image : un accès par personne, droits par rôle, échéances, historique, alertes de retard.<small>Sécurité incluse : double authentification obligatoire, hébergement en Europe, données chiffrées, journal des accès, sauvegardes. Prix selon la taille de l'application et ce qu'elle contient.</small></td><td class="n">à partir de<br>1 900 €</td><td class="n">à partir de<br>690 €</td></tr>
-<tr><td class="lot">4. Tableau de bord et rendez-vous</td><td>Une vue générale du cabinet, un récap chaque matin pour chacun, une fiche prête avant chaque rendez-vous client.</td><td class="n">1 900 €</td><td class="n">990 €</td></tr>
-<tr><td class="lot">4 bis. Revue de production</td><td>Chaque matin, sur tous les dossiers Pennylane : reclassements, lettrages et pièces manquantes proposés. Le collaborateur valide, les clients sont relancés.</td><td class="n">1 500 €</td><td class="n">990 €</td></tr>
+<tr><td class="lot">1. Migration en masse<small>Reprise des dossiers</small></td><td>Un lancement pour tous les dossiers : export FEC et écritures MEG, conversion, import par l'API Pennylane, contrôle des balances, des à-nouveaux et des comptes de tiers, rapport des écarts.<small>Création des dossiers Pennylane semi-automatique : un robot pré-remplit, le collaborateur relit et valide. Sous réserve des conditions d'utilisation de Pennylane ; sinon, une liste guidée.</small></td><td class="n">2 900 €</td><td class="n">–</td></tr>
+<tr><td class="lot">1 bis. Kit de migration pour vos clients</td><td><b>Aider chaque client à passer sur Pennylane seul et simplement, sans appeler le cabinet.</b> Mail d'annonce, une page par client, 4 actions guidées (invitation, banque, plateforme agréée (PA) pour la facturation électronique, application mobile), relances automatiques, et un suivi pour le cabinet : qui a fini, qui bloque.</td><td class="n">990 €</td><td class="n">–</td></tr>
+<tr><td class="lot">2. Relève des messageries<small>URSSAF et impots.gouv</small></td><td>Chaque jour, les courriers et avis des deux espaces professionnels pour tous les dossiers, rangés et classés par urgence.<small>Pour comparer : les applications du marché coûtent 689 € HT par an et par poste.</small></td><td class="n">500 €</td><td class="n">390 €</td></tr>
+<tr><td class="lot">3. Suivi des missions<small>et des obligations déclaratives</small></td><td>L'Excel devient une application web, votre CRM interne à votre image : un accès par personne, droits par rôle, échéances fiscales et sociales (TVA, IS, liasse, DSN), lettres de mission et dossier permanent à portée de clic, historique, alertes de retard.<small>Sécurité incluse : double authentification obligatoire, hébergement en Europe, données chiffrées, journal des accès, sauvegardes. Prix selon la taille de l'application et ce qu'elle contient.</small></td><td class="n">à partir de<br>1 900 €</td><td class="n">à partir de<br>690 €</td></tr>
+<tr><td class="lot">4. Tableau de bord et rendez-vous</td><td>Une vue générale du cabinet, un récap chaque matin pour chacun, une fiche de préparation avant chaque rendez-vous bilan ou entretien de restitution : chiffres clés, points d'attention, documents en attente.</td><td class="n">1 900 €</td><td class="n">990 €</td></tr>
+<tr><td class="lot">4 bis. Pré-révision quotidienne<small>Revue de production</small></td><td>Chaque matin, sur tous les dossiers Pennylane : reclassements, lettrages et pièces justificatives manquantes proposés. Le collaborateur valide, les clients sont relancés.</td><td class="n">1 500 €</td><td class="n">990 €</td></tr>
 <tr><td class="lot">5. Site internet</td><td>Refonte du site vitrine du cabinet.</td><td class="n">1 500 €<small class="free">offert avec les lots 1 à 4 bis</small></td><td class="n">inclus</td></tr>
 </tbody>
 <tfoot><tr><td>Pack maintenance</td><td>Lots 2 à 4 bis et site. Pris séparément : 3 060 € par an.</td><td class="n"></td><td class="n">2 490 €</td></tr></tfoot>
@@ -159,8 +166,8 @@ th,td{padding:8px 6px}
 <section class="band" id="pilote">
 <h2>Conditions de cabinet pilote</h2>
 <div class="cols">
-<div class="card"><h3>Devis 1, dès décembre</h3><div class="big">4 390 € <span>HT</span></div><p>Cerveau, migration en masse, kit client, veille URSSAF et impots.gouv. Puis 390 € HT par an pour la veille.</p></div>
-<div class="card"><h3>Devis 2, après la migration</h3><div class="big">5 300 € <span>HT</span></div><p>Suivi client, tableau de bord et rendez-vous, revue de production. Le site est alors offert.</p></div>
+<div class="card"><h3>Devis 1, dès décembre</h3><div class="big">4 390 € <span>HT</span></div><p>Cerveau, reprise des dossiers, kit client, relève des messageries URSSAF et impots.gouv. Puis 390 € HT par an pour la relève.</p></div>
+<div class="card"><h3>Devis 2, après la migration</h3><div class="big">5 300 € <span>HT</span></div><p>Suivi des missions, tableau de bord et rendez-vous, pré-révision quotidienne. Le site est alors offert.</p></div>
 <div class="card"><h3>Maintenance au prix pilote</h3><div class="big">1 490 € <span>HT / an</span></div><p>Au lieu de 2 490 €, garanti 2 ans, sans engagement. Facturée en début d'année.</p></div>
 </div>
 <p style="margin-top:16px">En échange : GetReward reste propriétaire des outils et vous en avez l'usage illimité ; vous acceptez d'être cité comme cabinet pilote, avec un texte que vous validez, et nous faisons un bilan chiffré à 3 mois.</p>
@@ -175,7 +182,7 @@ th,td{padding:8px 6px}
 </ul>
 <ul class="plain">
 <li><b>L'IA rédige, le code calcule.</b> Les récaps et les fiches sont rédigés par l'IA ; les chiffres viennent de vos logiciels. L'API utilisée n'entraîne pas ses modèles sur vos données.</li>
-<li><b>Un humain valide.</b> Aucune écriture n'est passée sans validation. Les robots n'ouvrent les portails qu'avec votre saisie du captcha.</li>
+<li><b>Un humain valide.</b> Aucune écriture n'est passée sans validation. Les robots n'ouvrent les espaces professionnels qu'avec votre saisie du captcha.</li>
 <li><b>RGPD.</b> Un contrat de sous-traitance des données entre le cabinet et GetReward, et l'aide pour mettre à jour votre registre des traitements.</li>
 </ul>
 </div>
@@ -187,8 +194,8 @@ th,td{padding:8px 6px}
 <li><span class="when">Cette semaine</span> · Vous remplissez le questionnaire (environ 30 minutes, en plusieurs fois si besoin).</li>
 <li><span class="when">Mi-décembre</span> · Synthèse chiffrée et devis 1.</li>
 <li><span class="when">Fin décembre</span> · Signature, puis test de la migration sur mon propre dossier.</li>
-<li><span class="when">Janvier</span> · 5 dossiers pilotes, puis tout le portefeuille. Kit client envoyé. Veille en service.</li>
-<li><span class="when">Après la migration</span> · Devis 2 : suivi client, tableau de bord, revue de production, site.</li>
+<li><span class="when">Janvier</span> · 5 dossiers pilotes, puis tout le portefeuille. Kit client envoyé. Relève des messageries en service.</li>
+<li><span class="when">Après la migration</span> · Devis 2 : suivi des missions, tableau de bord, pré-révision quotidienne, site.</li>
 </ol>
 <h3 style="margin:24px 0 10px;font-size:17px">Plus tard, si vous le souhaitez</h3>
 <ul class="chips">
