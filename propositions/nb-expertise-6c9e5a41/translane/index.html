@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reprise des dossiers MEG : Translane et GetReward · NB Expertise</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F6F7F4,#0f1714);--surface:light-dark(#fff,#16211d);--ink:light-dark(#14201B,#e6ece9);--muted:light-dark(#55635D,#9fb0a8);--line:light-dark(#D9DFD9,#2a3832);--accent:light-dark(#0B6E55,#4cc3a0);--accent-soft:light-dark(#e2f0eb,#173229);--red:light-dark(#b3361f,#f08a73);--red-soft:light-dark(#f7e1dc,#3a201a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding-block:clamp(24px,4vw,48px)}
+h1,h2{font-family:"Bricolage Grotesque","Public Sans",sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,4.5vw,42px)}
+h2{font-size:clamp(22px,3vw,28px);margin-bottom:14px}
+p{margin:0 0 12px;max-width:68ch}
+.top{background:var(--surface);border-bottom:1px solid var(--line)}
+.who{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--muted);font-size:14px;margin-bottom:22px}
+.who b{color:var(--accent)}
+.lead{font-size:18px;margin-top:14px}
+.lead strong{color:var(--accent)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);font-size:15px}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600;background:var(--bg)}
+th.us{color:var(--accent)}
+td:first-child{font-weight:600}
+td small{display:block;color:var(--muted);font-size:13px;margin-top:2px;font-weight:400}
+.no{color:var(--red);font-weight:700}
+.yes{color:var(--accent);font-weight:700}
+.mid{color:var(--muted);font-weight:700}
+tr.key td{background:var(--accent-soft)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px}
+.card h3{margin:0 0 8px;font-size:17px}
+.card.out{border-color:var(--red);background:var(--red-soft)}
+.card.in{border-color:var(--accent);background:var(--accent-soft)}
+ol.plain{margin:0;padding-left:1.2em}
+ol.plain li{margin-bottom:8px}
+.note{color:var(--muted);font-size:14px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer a{color:var(--accent)}
+@media(max-width:640px){
+table{font-size:14px}
+.stack thead{display:none}
+.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}
+.stack td{display:block;border:0;padding:4px 10px}
+.stack td:first-child{font-size:15px;padding-top:8px}
+.stack td:not(:first-child)::before{content:attr(data-l);display:block;color:var(--muted);font-size:12px;font-weight:600}
+}
+</style>
+</head>
+<body>
+
+<header class="top band">
+<div class="wrap">
+<div class="who"><span><b>GetReward</b> · pour NB Expertise</span><span>Comparatif rapide · 9 décembre 2026</span></div>
+<h1>Reprise des dossiers MEG : Translane ou l'outil GetReward ?</h1>
+<p class="lead">Translane convertit bien la <strong>comptabilité d'un dossier</strong>. L'outil que je vous propose reprend <strong>tout le portefeuille</strong> : la comptabilité, mais aussi la gestion MEG, les vagues, les contrôles et les clients.</p>
+<p>Translane reste utile. Les deux peuvent même se compléter, et je vous propose de le tester (voir plus bas).</p>
+</div>
+</header>
+
+<main class="wrap">
+
+<section class="band">
+<h2>Ce que fait chaque solution</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Étape</th><th>Translane</th><th class="us">Outil GetReward</th></tr></thead>
+<tbody>
+<tr><td>Écritures, immobilisations, emprunts</td><td><span class="yes">Oui</span><small>Depuis les FEC et les exports d'immobilisations</small></td><td><span class="yes">Oui</span><small>Avec vos correspondances (votre Excel de conversion)</small></td></tr>
+<tr><td>Logiciel MEG</td><td><span class="mid">Non cité</span><small>Logiciels annoncés : ACD, Cegid, Sage. Un FEC MEG passe peut-être : à tester.</small></td><td><span class="yes">Prévu pour MEG</span></td></tr>
+<tr class="key"><td>Données de gestion MEG<small>clients, articles, factures</small></td><td><span class="no">Non</span><small>Elles ne sont pas dans le FEC</small></td><td><span class="yes">Oui</span><small>Par l'API Pennylane</small></td></tr>
+<tr class="key"><td>Export depuis MEG</td><td><span class="no">À la main</span><small>Dossier par dossier</small></td><td><span class="yes">En lot</span><small>Robot sur le compte du cabinet, si MEG le permet (à confirmer avec votre vidéo)</small></td></tr>
+<tr class="key"><td>Import dans Pennylane</td><td><span class="no">À la main</span><small>Un fichier par dossier, importé par le collaborateur</small></td><td><span class="yes">Automatique</span><small>Toute la vague en un clic, par l'API</small></td></tr>
+<tr><td>Création des dossiers Pennylane</td><td><span class="no">Non</span></td><td><span class="mid">Semi-automatique</span><small>Un robot pré-remplit, le collaborateur valide (sous réserve des conditions de Pennylane)</small></td></tr>
+<tr><td>Vagues et date de bascule</td><td><span class="no">Non</span><small>Un import ponctuel par dossier</small></td><td><span class="yes">Oui</span><small>Une date de bascule par dossier, aucun doublon en cas de relance</small></td></tr>
+<tr><td>Bilans 2026 en cours</td><td><span class="no">Non</span></td><td><span class="yes">Oui</span><small>2027 démarre dans Pennylane, puis les à-nouveaux définitifs sont repris après la clôture dans MEG</small></td></tr>
+<tr><td>Contrôle</td><td><span class="mid">Par dossier</span><small>Chaque exercice est rapproché. Les erreurs du dossier source sont reprises telles quelles.</small></td><td><span class="yes">Rapport global</span><small>Balances, à-nouveaux, comptes de tiers, écarts, pour toute la vague</small></td></tr>
+<tr><td>Vos clients<small>invitation, banque, plateforme agréée, application</small></td><td><span class="no">Non</span></td><td><span class="yes">Kit de migration</span><small>Mail d'annonce, 4 actions guidées, relances, suivi « qui bloque »</small></td></tr>
+<tr><td>Accompagnement</td><td><span class="mid">Libre-service</span><small>Aide par mail. Responsabilité limitée au montant payé.</small></td><td><span class="yes">Sur place</span><small>Je lance chaque vague avec vous. Le rapport porte nos deux noms.</small></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="band">
+<h2>Le prix, en toute transparence</h2>
+<div class="cols">
+<div class="card"><h3>Translane</h3><p><b>14,90 à 19,90 € HT par dossier</b>, soit environ 1 500 € HT pour 100 dossiers.</p><p class="note">Plus le temps du collaborateur pour chaque dossier : exporter de MEG, déposer sur le site, importer dans Pennylane, vérifier. Ni la gestion MEG, ni les vagues, ni les clients.</p></div>
+<div class="card in"><h3>Outil GetReward</h3><p><b>2 900 € HT pour tout le portefeuille</b>, plus 990 € HT pour le kit de migration de vos clients.</p><p class="note">Toute la reprise en quelques clics par vague, la gestion MEG comprise, avec les contrôles et l'accompagnement. Les données restent sur le PC du cabinet.</p></div>
+</div>
+<p style="margin-top:14px">Translane est moins cher pour convertir la comptabilité. Mon outil fait le reste : moins d'heures de collaborateur, et une migration finie en quelques mois.</p>
+</section>
+
+<section class="band">
+<h2>Où passent les données de vos clients</h2>
+<div class="cols">
+<div class="card out"><h3>Translane</h3><p>Le collaborateur dépose les FEC de chaque client sur le site de Translane. Les fichiers sont traités sur un serveur en ligne (OVHcloud, en France).</p><p class="note">Translane annonce les supprimer au plus tard 1 heure après le dépôt. Il ne décrit pas ses mesures de sécurité.</p></div>
+<div class="card in"><h3>Outil GetReward</h3><p>L'outil tourne <b>sur le PC du cabinet</b>. Les FEC et les exports MEG ne quittent pas le cabinet.</p><p class="note">Seul l'import vers Pennylane passe par internet, avec des jetons que vous pouvez révoquer. Pas d'IA sur les données : des scripts, même fichier, même résultat.</p></div>
+</div>
+</section>
+
+<section class="band">
+<h2>Ma proposition</h2>
+<ol class="plain">
+<li><b>Testons Translane sur un dossier</b>, par exemple le mien. Le premier dossier est offert. Nous saurons si un FEC MEG passe, et nous comparerons avec votre Excel de conversion.</li>
+<li><b>Gardons ce qui marche.</b> Si Translane convertit bien la comptabilité, mon outil peut s'appuyer sur le même format d'import. Je me concentre alors sur le reste : la gestion MEG, l'import en masse, les vagues, les contrôles et vos clients.</li>
+</ol>
+</section>
+
+<p class="note" style="margin-bottom:32px">Informations sur Translane tirées de son site (translane.fr, conditions générales du 20/11/2026), consulté le 9 décembre 2026. L'outil GetReward est décrit tel que proposé dans le pack 1 ; il sera construit après la signature.</p>
+
+</main>
+
+<footer class="band">
+<div class="wrap">
+<p><b>Alexandre Cordevant · GetReward</b> · contact@getreward.pro · 06 18 48 79 55 · <a href="../">Voir la proposition complète</a></p>
+</div>
+</footer>
+
+<script>
+for(const t of document.querySelectorAll('.stack')){const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=h[i])}
+</script>
+</body>
+</html>
