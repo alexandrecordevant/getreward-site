@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette · Interface de migration ACD → Pennylane</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+/* VOICE work : sobre comme un logiciel de cabinet
+   IDEA le répertoire du cabinet est la source ; l'interface montre le geste suivant de chaque dossier
+   COLOUR blanc, encre, vert GetReward ; feux vert / orange / rouge ; 4 couleurs de mode
+   TYPE police système, chiffres tabulaires
+   LAYOUT barre d'app avec 2 onglets (Portefeuille, Vague) ; vague = liste à gauche, étapes, détail ; empilé sous 900px */
+:root{color-scheme:light dark;--bg:light-dark(#F6F7F4,#0f1714);--surface:light-dark(#fff,#16211d);--ink:light-dark(#14201B,#e6ece9);--muted:light-dark(#55635D,#9fb0a8);--line:light-dark(#D9DFD9,#2a3832);--accent:light-dark(#0B6E55,#4cc3a0);--accent-soft:light-dark(#e2f0eb,#173229);--blue:light-dark(#1f5fa8,#7fb2ef);--blue-soft:light-dark(#e3ecf8,#17263a);--amber:light-dark(#8a5300,#f0b45a);--amber-soft:light-dark(#fbeedb,#3a2a14);--grey:light-dark(#4b5551,#b9c4bf);--grey-soft:light-dark(#eceeec,#222c28);--vert:light-dark(#1d7f45,#5fd08f);--vert-s:light-dark(#e3f3e8,#16301f);--orange:light-dark(#a35a00,#f0a54a);--orange-s:light-dark(#fbeedb,#3a2a14);--rouge:light-dark(#b3361f,#f08a73);--rouge-s:light-dark(#f7e1dc,#3a201a)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+button,select{font:inherit;cursor:pointer}
+code,.path{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.maquette{background:var(--amber-soft);color:var(--amber);border-bottom:2px solid var(--amber);padding:10px max(3vw,14px);font-weight:600}
+.maquette b{text-transform:uppercase;letter-spacing:.06em;margin-right:6px}
+.appbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:10px max(3vw,14px);background:var(--surface);border-bottom:1px solid var(--line)}
+.appbar .logo{font-weight:800;color:var(--accent)}
+.appbar .muted{color:var(--muted);font-size:13.5px}
+.tabs{display:flex;gap:4px}
+.appbar .repo-top{margin-left:auto}
+.vsel{width:100%;border:1px solid var(--line);border-radius:7px;padding:6px 8px;background:var(--surface);color:var(--ink);font-weight:600;margin:4px 0 2px}
+.tabs button{background:none;border:1px solid var(--line);border-radius:7px;padding:5px 12px;color:var(--ink);font-weight:600}
+.tabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:light-dark(#fff,#0f1714)}
+.view[hidden]{display:none}
+.layout{display:grid;grid-template-columns:250px 1fr;min-height:calc(100vh - 100px)}
+aside{background:var(--surface);border-right:1px solid var(--line);padding:14px}
+aside h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0 0 4px}
+.kpis{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.dossiers{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.dossiers button{width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:8px;padding:8px 10px;color:inherit}
+.dossiers button:hover{background:var(--bg)}
+.dossiers button[aria-current=true]{background:var(--accent-soft);border-color:var(--accent)}
+.dossiers .nom{display:block;font-weight:600}
+.dossiers .id{display:block;font-size:12px;color:var(--muted)}
+.bar{display:flex;gap:2px;margin-top:5px}
+.bar i{flex:1;height:6px;border-radius:2px;background:var(--line)}
+.bar i.ok{background:var(--vert)}.bar i.go{background:var(--blue)}.bar i.ko{background:var(--rouge)}.bar i.wa{background:var(--orange)}
+main{padding:18px max(2.5vw,14px) 40px}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px 20px;margin-bottom:14px}
+.head h1{font-size:24px;margin:0;letter-spacing:-.01em}
+.head .muted{color:var(--muted);font-size:13.5px}
+.cols{display:grid;grid-template-columns:minmax(250px,320px) 1fr;gap:16px;align-items:start}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.steps button{width:100%;display:grid;grid-template-columns:28px 1fr;gap:2px 8px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:inherit}
+.steps button:hover{border-color:var(--muted)}
+.steps button[aria-current=true]{border:2px solid var(--accent);padding:7px 9px}
+.steps .n{grid-row:span 2;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--grey-soft);color:var(--grey)}
+.steps .done .n{background:var(--vert-s);color:var(--vert)}
+.steps .now .n{background:var(--blue);color:light-dark(#fff,#0f1714)}
+.steps .t{font-weight:600}
+.steps .s{display:flex;gap:5px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--muted)}
+.steps .dep{border-style:dashed;border-color:var(--blue)}
+.mode{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:99px;white-space:nowrap}
+.m-script{color:var(--accent);background:var(--accent-soft)}.m-jeton{color:var(--blue);background:var(--blue-soft)}.m-ecran{color:var(--amber);background:var(--amber-soft)}.m-humain{color:var(--grey);background:var(--grey-soft)}
+.feu{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:12.5px;padding:1px 9px;border-radius:99px;white-space:nowrap}
+.feu::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.vert{color:var(--vert);background:var(--vert-s)}.orange{color:var(--orange);background:var(--orange-s)}.rouge{color:var(--rouge);background:var(--rouge-s)}.bleu{color:var(--blue);background:var(--blue-soft)}.gris{color:var(--grey);background:var(--grey-soft)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.panel h2{font-size:20px;margin:0 0 4px}
+.panel .intro{color:var(--muted);margin:0 0 14px}
+.panel h3{font-size:15px;margin:18px 0 8px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-size:12.5px;color:var(--muted);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.check{list-style:none;margin:0;padding:0}
+.check li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line)}
+.check li::before{content:"";flex:none;width:18px;height:18px;border-radius:4px;border:2px solid var(--line);margin-top:1px}
+.check li.ok::before{background:var(--vert);border-color:var(--vert);box-shadow:inset 0 0 0 3px var(--surface)}
+.check li.auto::before{border-color:var(--blue)}
+.check .file{color:var(--muted);font-size:13px;display:block}
+.copy{display:grid;grid-template-columns:190px 1fr auto;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.copy>*{padding:7px 10px;border-bottom:1px solid var(--line)}
+.copy>:nth-last-child(-n+3){border-bottom:0}
+.copy .k{color:var(--muted);font-size:13px;background:var(--bg)}
+.copy .v{font-weight:600;font-variant-numeric:tabular-nums}
+.btn{display:inline-block;border:0;border-radius:7px;padding:9px 16px;font-weight:700;background:var(--accent);color:light-dark(#fff,#0f1714);text-decoration:none}
+.btn.sec{background:transparent;color:var(--accent);border:2px solid var(--accent);padding:7px 14px}
+.btn.small{padding:3px 10px;font-size:12.5px;background:var(--bg);color:var(--accent);border:1px solid var(--line)}
+.btn[disabled]{background:var(--grey-soft);color:var(--muted);cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.wait{border:2px dashed var(--blue);background:var(--blue-soft);border-radius:8px;padding:10px 14px;margin-top:14px;font-size:14px}
+.warn{border-left:4px solid var(--orange);background:var(--orange-s);border-radius:6px;padding:9px 12px;margin:12px 0;font-size:14px}
+.repo{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin-bottom:12px}
+.tree{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:0 0 12px;line-height:1.6;white-space:pre;overflow-x:auto}
+.note{color:var(--muted);font-size:13px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
+.filters label{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.filters select{border:1px solid var(--line);border-radius:6px;padding:4px 8px;background:var(--surface);color:var(--ink)}
+.porte{max-width:1200px;margin:0 auto;padding:18px max(2.5vw,14px) 40px}
+.porte input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 14px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13.5px;color:var(--muted)}
+.tile b{display:block;font-size:26px;color:var(--vert);font-variant-numeric:tabular-nums}
+.tile.ko b{color:var(--rouge)}.tile.wa b{color:var(--orange)}.tile.go b{color:var(--blue)}
+table.suivi{background:var(--surface);border:1px solid var(--line)}
+table.suivi tbody tr{cursor:pointer}
+table.suivi tbody tr:hover,table.suivi tbody tr.sel{background:var(--accent-soft)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;align-items:start}
+.mail{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-top:12px;background:var(--bg);font-size:14px}
+.mail p{margin:0 0 8px}
+.mh{font-size:13px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px}
+.timeline{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line)}
+.timeline li{position:relative;padding:4px 0 10px 12px}
+.timeline li::before{content:"";position:absolute;left:-21px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.timeline .d{display:inline-block;min-width:52px;color:var(--muted);font-variant-numeric:tabular-nums}
+.timeline .note{display:block;margin-left:52px}
+@media(max-width:900px){.duo{grid-template-columns:1fr}}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+.toast.on{opacity:1}
+@media(max-width:900px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line)}.cols{grid-template-columns:1fr}.copy{grid-template-columns:1fr auto}.copy .k{grid-column:1/-1;border-bottom:0}.tabs{margin-left:0}}
+</style>
+</head>
+<body>
+
+<div class="maquette"><b>Maquette</b>Données fictives. Elle montre une première idée de l'interface. Tout peut encore changer.</div>
+
+<div class="appbar">
+<span class="logo">Migration ACD → Pennylane</span>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="false" data-view="porte">Portefeuille et vagues</button>
+<button role="tab" aria-selected="true" data-view="vague">Vague sélectionnée</button>
+<button role="tab" aria-selected="false" data-view="suivi">Suivi des clients</button>
+</div>
+<span class="muted repo-top">Répertoire : <span class="path">\\serveur\Dossiers clients</span> · lu il y a 2 min</span>
+</div>
+
+<!-- ÉCRAN 1 : le portefeuille, lu depuis portefeuille.csv -->
+<section class="view porte" id="v-porte" hidden>
+<div class="head"><h1>Portefeuille</h1><span class="muted">Lu depuis <span class="path">portefeuille.csv</span> (liste des dossiers exportée d'ACD) · 142 dossiers · 8 déjà dans la vague « Pilote »</span></div>
+<div class="repo"><span class="feu vert">Répertoire relié</span><span class="note">Chaque dossier est relié à son dossier client par le SIREN. Le code dossier ACD sert d'identifiant quand le SIREN manque.</span></div>
+<div class="filters">
+<label>Collaborateur <select><option>Tous</option><option>Claire M.</option><option>Julien P.</option><option>Sarah K.</option></select></label>
+<label>Clôture <select><option>Toutes</option><option>31/12</option><option>Hors 31/12</option></select></label>
+<label>Régime <select><option>Tous</option><option>IS</option><option>IR (BIC, BNC)</option><option>SCI</option></select></label>
+<label>État <select><option>Pas encore dans une vague</option><option>Tous</option></select></label>
+</div>
+<div class="scroll"><table>
+<thead><tr><th></th><th>Code ACD</th><th>SIREN</th><th>Raison sociale</th><th>Clôture</th><th>Régime</th><th>Collaborateur</th><th>Dossier client</th><th>Vague</th></tr></thead>
+<tbody id="porte-rows"></tbody>
+</table></div>
+<div class="actions"><button class="btn" id="creer-vague">Créer la vague 2 avec les dossiers cochés</button><span class="note" id="nb-coches">3 dossiers cochés</span></div>
+<p class="note">L'interface crée le sous-dossier <span class="path">Pennylane</span> de chaque dossier coché s'il n'existe pas. Votre procédure le demande déjà dans le kit de départ.</p>
+</section>
+
+<!-- ÉCRAN 2 : la vague et le parcours d'un dossier -->
+<section class="view" id="v-vague">
+<div class="layout">
+<aside>
+<h2>Vague sélectionnée</h2>
+<select class="vsel" aria-label="Choisir la vague"><option>Pilote · 8 dossiers</option><option>Vague 2 · 3 dossiers</option></select>
+<div class="kpis"><span class="feu vert">2 finis</span><span class="feu bleu">4 en cours</span><span class="feu rouge">1 bloqué</span><span class="feu gris">1 à venir</span></div>
+<ul class="dossiers" id="dossiers"></ul>
+</aside>
+<main>
+<div class="head">
+<h1>SARL Les Tilleuls</h1>
+<span class="muted">SIREN 000 000 001 (fictif) · code ACD TILL01 · IS · TVA mensuelle · exercice du 01/04 au 31/03 · Claire M.</span>
+</div>
+<div class="cols">
+<ol class="steps" id="steps" aria-label="Étapes du dossier"></ol>
+<section class="panel" id="panel" aria-live="polite"></section>
+</div>
+</main>
+</div>
+</section>
+
+<!-- ÉCRAN 3 : le suivi des clients, jusqu'au bout de la migration -->
+<section class="view porte" id="v-suivi" hidden>
+<div class="head"><h1>Suivi des clients</h1><span class="muted">Migration seulement · mis à jour il y a 4 min · boîte du cabinet (Microsoft 365) en lecture seule · API Pennylane</span></div>
+<div class="tiles">
+<div class="tile"><b>2</b>clients basculés, kit terminé</div>
+<div class="tile"><b>4</b>clients en cours</div>
+<div class="tile ko"><b>1</b>client bloqué</div>
+<div class="tile wa"><b>2</b>sans réponse depuis plus de 7 jours</div>
+<div class="tile go"><b>4</b>relances prêtes à valider</div>
+</div>
+<div class="filters">
+<label>Vague <select><option>Pilote</option><option>Toutes</option></select></label>
+<label>Collaborateur <select><option>Tous</option><option>Claire M.</option><option>Julien P.</option><option>Sarah K.</option></select></label>
+<label>Statut <select><option>Tous</option><option>Bloqués</option><option>Relance due</option><option>Terminés</option></select></label>
+</div>
+<div class="scroll"><table class="suivi">
+<thead><tr><th>Client</th><th>Annonce J-15</th><th>Bascule</th><th>Invitation acceptée</th><th>Banque connectée</th><th>SIREN rattaché à la PA<br><span class="note">à préciser</span></th><th>Appli mobile</th><th>Dext</th><th>Dernier mail du client</th><th>Statut</th></tr></thead>
+<tbody id="suivi-rows"></tbody>
+</table></div>
+<p class="note">Survolez une pastille pour voir sa source. Cliquez sur une ligne pour ouvrir la fiche du client. Les colonnes Invitation, Banque et PA dépendent des réponses de Pennylane. Sinon, ces cases se cochent à la main.</p>
+
+<div class="duo">
+<section class="panel">
+<h2>Relances prêtes (4)</h2>
+<p class="intro">Seulement pour les actions qui manquent. Rien ne part sans votre validation.</p>
+<ul class="check">
+<li class="ok"><span>SAS Atelier Vert · J+7 · invitation non acceptée</span></li>
+<li class="ok"><span>EURL Transports Bel · J+3 · banque non connectée</span></li>
+<li class="ok"><span>SELARL Cabinet Roux · J+3 · plateforme agréée</span></li>
+<li class="ok"><span>SARL Boulangerie Fil · J-15 · mail d'annonce</span></li>
+</ul>
+<div class="mail">
+<div class="mh"><b>De :</b> cabinet (votre boîte) · <b>À :</b> contact@atelier-vert.example<br><b>Objet :</b> Votre accès Pennylane vous attend</div>
+<p>Bonjour,</p>
+<p>Votre comptabilité est passée sur Pennylane le 05/01/2027. Votre invitation n'est pas encore acceptée.</p>
+<p>Cliquez sur le lien reçu de Pennylane le 05/01, puis créez votre mot de passe. Cela prend 2 minutes.</p>
+<p>Une question ? Répondez simplement à ce mail.</p>
+<p>Claire M., pour le cabinet</p>
+</div>
+<div class="actions"><button class="btn" data-t="Maquette : 4 mails partent de la boîte du cabinet. Ils apparaissent dans « Éléments envoyés ».">Valider et envoyer 4 mails</button><button class="btn sec" data-t="Maquette : ouvre le modèle pour le modifier.">Modifier le modèle</button></div>
+</section>
+<section class="panel">
+<h2>Mails à traiter (3)</h2>
+<p class="intro">Les mails des clients de la migration, rattachés par leur adresse. Vous répondez dans Outlook.</p>
+<div class="scroll"><table>
+<thead><tr><th>Reçu</th><th>Client</th><th>Objet</th><th></th></tr></thead>
+<tbody>
+<tr><td>Hier 17:42</td><td>EURL Transports Bel</td><td>Je ne trouve pas ma banque dans la liste</td><td><button class="btn small" data-t="Maquette : ouvre ce mail dans Outlook.">Ouvrir dans Outlook</button></td></tr>
+<tr><td>Hier 09:10</td><td>SAS Atelier Vert</td><td>Re : Votre accès Pennylane</td><td><button class="btn small" data-t="Maquette : ouvre ce mail dans Outlook.">Ouvrir dans Outlook</button></td></tr>
+<tr><td>08/01</td><td>SELARL Cabinet Roux</td><td>Plateforme agréée : que dois-je choisir ?</td><td><button class="btn small" data-t="Maquette : ouvre ce mail dans Outlook.">Ouvrir dans Outlook</button></td></tr>
+</tbody></table></div>
+<p class="note">L'interface garde la date, l'expéditeur et l'objet. Elle ne copie pas le contenu des mails. Un mail répondu dans Outlook sort de la liste.</p>
+</section>
+</div>
+
+<section class="panel" id="fiche" style="margin-top:16px"></section>
+</section>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ---------- Portefeuille ---------- */
+const P=[
+ [1,"TILL01","000 000 001","SARL Les Tilleuls","31/03","IS","Claire M.","ok","Pilote"],
+ [0,"GARN02","000 000 002","EI Garnier Conseil","31/12","BNC","Claire M.","ok","Pilote"],
+ [0,"MOUL01","000 000 003","SCI du Moulin","31/12","SCI","Julien P.","ok","Pilote"],
+ [0,"BATI04","000 000 011","SAS Bâtir Ensemble","31/12","IS","Julien P.","ok",""],
+ [0,"PHAR02","000 000 012","SELARL Pharmacie du Pont","30/09","IS","Sarah K.","ok",""],
+ [0,"LMNP07","—","M. Dubois (LMNP)","31/12","BIC","Sarah K.","code","" ],
+ [0,"CAFE03","000 000 014","SARL Café de la Place","31/12","IS","Claire M.","doute",""],
+ [0,"ARCH01","000 000 015","EURL Atelier d'architecture","31/12","IS","Julien P.","ok",""]];
+const pr=document.getElementById("porte-rows");
+P.forEach((r,i)=>{const tr=document.createElement("tr");const inV=!!r[8];const pre=!inV&&i>=3&&i<=5;
+ const lien=r[7]==="ok"?'<span class="feu vert">relié</span>':r[7]==="code"?'<span class="feu vert">relié par le code ACD</span>':'<span class="feu orange">2 dossiers possibles</span>';
+ tr.innerHTML=`<td>${inV?"":`<input type="checkbox" ${pre?"checked":""} aria-label="Ajouter ${r[3]}">`}</td><td><code>${r[1]}</code></td><td class="num">${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td>${r[6]}</td><td>${lien}</td><td>${inV?'<span class="feu bleu">Pilote</span>':""}</td>`;pr.append(tr)});
+pr.addEventListener("change",()=>{document.getElementById("nb-coches").textContent=pr.querySelectorAll("input:checked").length+" dossiers cochés"});
+document.getElementById("creer-vague").onclick=()=>toast("Maquette : la vague 2 est créée, avec un sous-dossier Pennylane par dossier.");
+
+/* ---------- Vague ---------- */
+const D=[
+ {nom:"SARL Les Tilleuls",id:"000 000 001 · TILL01",etat:[1,1,1,2,0,0,0,0,0,0]},
+ {nom:"EI Garnier Conseil",id:"000 000 002 · GARN02",etat:[1,1,1,1,1,1,1,1,1,1]},
+ {nom:"SCI du Moulin",id:"000 000 003 · MOUL01",etat:[1,1,1,1,1,1,1,1,1,1]},
+ {nom:"SAS Atelier Vert",id:"000 000 004 · VERT01",etat:[1,1,3,0,0,0,0,0,0,0]},
+ {nom:"SELARL Cabinet Roux",id:"000 000 005 · ROUX01",etat:[1,1,1,1,1,2,0,0,0,0]},
+ {nom:"EURL Transports Bel",id:"000 000 006 · BELT01",etat:[1,4,0,0,0,0,0,0,0,0]},
+ {nom:"SARL Boulangerie Fil",id:"000 000 007 · FILB01",etat:[2,0,0,0,0,0,0,0,0,0]},
+ {nom:"SCI Les Hauts",id:"000 000 008 · HAUT01",etat:[0,0,0,0,0,0,0,0,0,0]}];
+const cls=["","ok","go","wa","ko"];
+const ul=document.getElementById("dossiers");
+D.forEach((d,i)=>{const li=document.createElement("li");const b=document.createElement("button");b.setAttribute("aria-current",i===0);
+ b.innerHTML=`<span class="nom">${d.nom}</span><span class="id">${d.id}</span><span class="bar">${d.etat.map(e=>`<i class="${cls[e]}"></i>`).join("")}</span>`;
+ b.onclick=()=>toast(i===0?"Dossier affiché.":"Maquette : seul le dossier « SARL Les Tilleuls » est détaillé.");li.append(b);ul.append(li)});
+
+const M={script:'<span class="mode m-script">Script</span>',jeton:'<span class="mode m-jeton">Jeton</span>',ecran:'<span class="mode m-ecran">Écran</span>',humain:'<span class="mode m-humain">Humain</span>'};
+const F={fait:'<span class="feu vert">fait</span>',cours:'<span class="feu bleu">en cours</span>',afaire:'<span class="feu gris">à faire</span>'};
+const dep='<div class="wait"><b>Selon la réponse de Pennylane :</b> ';
+const S=[
+ {t:"Collecte dans ACD",m:["humain"],st:"fait",html:`
+  <h2>1. Collecte dans ACD</h2><p class="intro">Vous faites tous les exports ACD en une séance : d'abord les FEC, le journal BQ et la balance, puis la sauvegarde, puis les immobilisations. Enregistrez-les dans le sous-dossier Pennylane du client. L'interface surveille ce dossier et coche chaque fichier reconnu.</p>
+  <div class="repo"><span class="path">\\\\serveur\\Dossiers clients\\Les Tilleuls - TILL01\\Pennylane\\exports</span><span class="feu vert">surveillé</span><button class="btn small" data-t="Maquette : ouvre le dossier dans l'Explorateur Windows.">Ouvrir le dossier</button></div>
+  <ul class="check">
+  <li class="ok"><span>FEC N-3, N-2 et N-1 (récupérés dans la GED)<span class="file">000000001FEC20240331.txt, …20250331.txt, …20260331.txt · reconnus par le SIREN</span></span></li>
+  <li class="ok"><span>FEC de l'exercice en cours, exporté tel quel (Structure FEC)<span class="file">000000001FEC20270331.txt · reconnu par le SIREN</span></span></li>
+  <li class="ok"><span>Journal BQ en mode pièce, numérotation automatique (0)<span class="file">À confirmer : utile seulement pour recoller le journal ? (question du formulaire)</span></span></li>
+  <li class="ok"><span>Export du journal BQ (séparateur point-virgule)<span class="file">TILL01.csv · reconnu par le code ACD · à garder tant que le FEC tel quel n'est pas validé comme suffisant</span></span></li>
+  <li class="ok"><span>Balance éditée de l'exercice en cours, avec le solde bancaire et le résultat<span class="file">balance.pdf · votre référence</span></span></li>
+  <li class="ok"><span>Liasses fiscales N-3, N-2, N-1 et fiche DIA<span class="file">4 fichiers PDF, depuis la GED</span></span></li>
+  <li class="ok"><span>Sauvegarde du dossier ACD, avant toute restauration<span class="file">Rangée dans le dossier Pennylane · elle sert au retour à l'exercice N</span></span></li></ul>
+  <div class="warn"><b>Attention, immobilisations :</b> faites-les en dernier, après la sauvegarde. Désactivez la connexion du dossier, puis restaurez la pré-clôture N-1. Après l'export, restaurez l'exercice N. Sinon, ACD reste sur la pré-clôture N-1. L'interface vous le rappelle tant que ce n'est pas coché.</div>
+  <ul class="check"><li class="ok"><span>Connexion du dossier désactivée, pré-clôture N-1 restaurée</span></li>
+  <li class="ok"><span>Export des immobilisations (ASCII, sans les immobilisations à 0)<span class="file">TILL01.immo · reconnu par le code ACD</span></span></li>
+  <li class="ok"><span>Exercice N restauré dans ACD<span class="file">Coché par Claire M. le 05/01/2027</span></span></li></ul>
+  <div class="actions"><span class="feu vert">Collecte complète</span><span class="note">ACD figé le 05/01/2027 : plus aucune saisie dans ACD pour ce dossier.</span></div>`},
+ {t:"Préparation et contrôles",m:["script"],st:"fait",html:`
+  <h2>2. Préparation et contrôles</h2><p class="intro">L'outil prépare les fichiers dans <span class="path">Pennylane\\prets</span> et contrôle tout. Aucune IA ne touche aux données.</p>
+  <div class="scroll"><table><thead><tr><th>Contrôle</th><th>Résultat</th><th>État</th></tr></thead><tbody>
+  <tr><td>Équilibre des 4 FEC</td><td>Débit = crédit, écriture par écriture</td><td><span class="feu vert">OK</span></td></tr>
+  <tr><td>Résultats N-3, N-2, N-1</td><td>Identiques aux liasses</td><td><span class="feu vert">OK</span></td></tr>
+  <tr><td>Capital social</td><td>Identique sur les 4 exercices</td><td><span class="feu vert">OK</span></td></tr>
+  <tr><td>À-nouveaux</td><td>Identiques aux soldes de l'exercice précédent</td><td><span class="feu vert">OK</span></td></tr>
+  <tr><td>Dates des écritures</td><td>Aucune écriture hors de son exercice</td><td><span class="feu vert">OK</span></td></tr>
+  <tr><td>Banque de l'exercice en cours</td><td>Détaillée : 412 mouvements, total et solde identiques à la balance</td><td><span class="feu vert">OK</span></td></tr>
+  <tr><td>Comptes fournisseurs</td><td>Identiques à la balance éditée</td><td><span class="feu vert">OK</span></td></tr>
+  <tr><td>Immobilisations</td><td>6 converties, total identique à la balance</td><td><span class="feu vert">OK</span></td></tr>
+  <tr><td>Lettrage</td><td>148 paires retrouvées · 3 à vérifier</td><td><span class="feu orange">À voir</span></td></tr>
+  <tr><td>OD de TVA</td><td>12 écritures repérées pour le journal de TVA (règle à préciser avec vous)</td><td><span class="feu orange">À voir</span></td></tr>
+  <tr><td>Dernière écriture de banque</td><td>31/12/2026 · date à utiliser pour figer la compta</td><td><span class="feu vert">OK</span></td></tr>
+  </tbody></table></div>
+  <div class="actions"><button class="btn sec" data-t="Maquette : ouvre le détail des écarts.">Voir le détail des écarts</button><button class="btn small" data-t="Maquette : enregistre le rapport PDF dans Pennylane\\rapport.">Rapport PDF</button></div>`},
+ {t:"Validation du rapport",m:["humain"],st:"fait",html:`
+  <h2>3. Validation du rapport</h2><p class="intro">Vous lisez le rapport. Un point orange demande un commentaire. Un point rouge bloque la suite.</p>
+  <ul class="check">
+  <li class="ok"><span>3 paires de lettrage à vérifier<span class="file">« Avoirs partiels, à lettrer à la main. » · Claire M.</span></span></li>
+  <li class="ok"><span>12 OD de TVA<span class="file">« Liste vérifiée. » · Claire M.</span></span></li></ul>
+  <div class="actions"><span class="feu vert">Rapport validé le 05/01/2027 par Claire M.</span></div>`},
+ {t:"Création du dossier",m:["ecran","jeton"],dep:1,st:"cours",html:`
+  <h2>4. Création du dossier dans Pennylane</h2><p class="intro">Mon cabinet › Saisie › Créer un nouveau dossier. Recopiez chaque valeur, puis cochez les cases.</p>
+  <div class="copy">
+  <span class="k">SIREN</span><span class="v">000 000 001</span><button class="btn small" data-t="Copié.">Copier</button>
+  <span class="k">Qui facturer</span><span class="v">L'entreprise</span><button class="btn small" data-t="Copié.">Copier</button>
+  <span class="k">Collaboratif</span><span class="v">2 utilisateurs</span><button class="btn small" data-t="Copié.">Copier</button>
+  <span class="k">Exercices à créer (5)</span><span class="v">N-3 2023-24, N-2 2024-25, N-1 2025-26, N 2026-27, N+1 2027-28 (clôture au 31/03)</span><button class="btn small" data-t="Copié.">Copier</button>
+  <span class="k">Fiscal (DIA)</span><span class="v">IS · réel normal · TVA mensuelle (CA3)</span><button class="btn small" data-t="Copié.">Copier</button>
+  <span class="k">Capital (statuts)</span><span class="v">7 500,00 € · 750 parts</span><button class="btn small" data-t="Copié.">Copier</button>
+  <span class="k">Actionnaires</span><span class="v">A. Fictif 60 % (représentant légal) · B. Fictif 40 %</span><button class="btn small" data-t="Copié.">Copier</button>
+  <span class="k">Équipe</span><span class="v">Collaboratrice Claire M. · chef de mission Julien P. · juridique Sarah K. · expert-comptable Paul R.</span><button class="btn small" data-t="Copié.">Copier</button></div>
+  <h3>Jeton du dossier</h3>
+  <ul class="check"><li><span>Créer le jeton du dossier dans Pennylane, puis le coller ici<span class="file">Il reste chiffré sur ce poste. Il sert aux contrôles des étapes suivantes. Inutile si un jeton cabinet suffit.</span></span></li></ul>
+  <h3>Paramètres de l'entreprise</h3>
+  <ul class="check"><li><span>« Compta uniquement les factures traitées » coché</span></li><li><span>« Figer la compta des factures traitées » coché</span></li><li><span>Statut de la fiche : « complet »</span></li></ul>
+  <div class="actions"><button class="btn" data-t="Maquette : ouvre la création de dossier dans Pennylane.">Ouvrir Pennylane</button><button class="btn sec" data-t="Maquette : l'étape passe au vert.">Fait</button></div>
+  ${dep}si l'API permet de créer le dossier et de remplir la fiche, ce geste devient un bouton « Créer le dossier », après votre validation.</div>`},
+ {t:"Imports des FEC",m:["ecran","jeton"],dep:1,st:"afaire",html:`
+  <h2>5. Imports des FEC</h2><p class="intro">Saisie › Import › Import de FEC. Toujours du plus ancien au plus récent. L'interface débloque un fichier quand le précédent est contrôlé.</p>
+  <h3>Réglages, identiques pour chaque import</h3>
+  <ul class="check"><li><span>Supprimer les préfixes auxiliaires F / C</span></li><li><span>Cocher « Utiliser les noms de comptes de mon fichier »</span></li><li><span>Compte 512000 : libellé « 512000 CA », IBAN FR76 0000 0000 0000 0000 (fictif)</span></li><li><span>Journal banque du fichier associé à BQ1</span></li></ul>
+  <div class="scroll"><table><thead><tr><th>Ordre</th><th>Fichier prêt</th><th>Contrôle après import</th><th>Puis</th></tr></thead><tbody>
+  <tr><td>1</td><td>FEC N-3</td><td>Résultat = liasse, capital OK</td><td>Clôturer, « Génération des AN » décochée</td></tr>
+  <tr><td>2</td><td>FEC N-2</td><td>Résultat = liasse</td><td>Clôturer, « Génération des AN » décochée</td></tr>
+  <tr><td>3</td><td>FEC N-1</td><td>Résultat = liasse · aucune écriture tombée sur l'exercice en cours</td><td>Clôturer, « Génération des AN » décochée</td></tr>
+  <tr><td>4</td><td>FEC N, banque détaillée</td><td>Résultat et solde banque identiques à ACD</td><td><b>Ne pas clôturer</b></td></tr></tbody></table></div>
+  <div class="warn"><b>Attention :</b> ne clôturez qu'après le contrôle. Ne reportez jamais les à-nouveaux : le FEC suivant les apporte.</div>
+  <div class="actions"><button class="btn" data-t="Maquette : ouvre le dossier Pennylane\\prets.">Ouvrir les fichiers prêts</button><button class="btn sec" data-t="Maquette : l'outil relit Pennylane par le jeton et compare à la liasse.">Contrôler l'import</button></div>
+  ${dep}si l'API permet l'import FEC et la clôture, l'outil fait les 4 imports seul et s'arrête à chaque contrôle.</div>`},
+ {t:"Immobilisations",m:["ecran","jeton"],dep:1,st:"afaire",html:`
+  <h2>6. Immobilisations</h2><p class="intro">L'outil remplace la matrice Excel « Transfert immo ». Copiez le tableau prêt, puis importez-le.</p>
+  <div class="scroll"><table><thead><tr><th>Libellé</th><th>Compte</th><th>Mise en service</th><th class="num">Valeur brute</th><th>Durée</th></tr></thead><tbody>
+  <tr><td>Ordinateur portable</td><td>218300</td><td>12/09/2024</td><td class="num">1 450,00</td><td>3 ans</td></tr>
+  <tr><td>Mobilier de bureau</td><td>218400</td><td>03/02/2025</td><td class="num">2 180,00</td><td>5 ans</td></tr>
+  <tr><td>Écran et accessoires</td><td>218300</td><td>18/10/2025</td><td class="num">640,00</td><td>3 ans</td></tr>
+  <tr><td colspan="5" class="note">… 3 autres lignes · date de début ajustée au 01/04/2026</td></tr></tbody></table></div>
+  <ul class="check"><li><span>Paramètres › Imports › Immos › Import classique › Presse-papier › Finaliser</span></li><li><span>Exercice en cours : Révision › Immos › Gérer les écritures</span></li><li><span>Écart immobilisations = 0 dans la révision Pennylane</span></li></ul>
+  <div class="actions"><button class="btn" data-t="Copié : collez-le dans Pennylane.">Copier le tableau</button><button class="btn sec" data-t="Maquette : l'étape passe au vert.">Fait</button></div>
+  ${dep}si un import des immobilisations existe par l'API, ce geste devient un bouton.</div>`},
+ {t:"Lettrage",m:["jeton"],dep:1,st:"afaire",html:`
+  <h2>7. Lettrage des clients et des fournisseurs</h2><p class="intro">L'outil a retrouvé dans ACD les factures et leurs paiements. Vous validez la liste. Puis l'outil lettre dans Pennylane.</p>
+  <ul class="check"><li class="ok"><span>145 paires sans écart</span></li><li><span>3 paires à lettrer à la main (avoirs partiels, voir l'étape 3)</span></li></ul>
+  <div class="actions"><button class="btn" disabled>Lettrer 145 paires dans Pennylane</button></div>
+  <div class="wait"><b>En attente de Pennylane :</b> la documentation publique indique que l'API sait lettrer. Si l'import FEC garde déjà le lettrage, cette étape disparaît.</div>`},
+ {t:"TVA et compte d'attente",m:["humain"],st:"afaire",html:`
+  <h2>8. TVA et compte d'attente</h2><p class="intro">Ces gestes restent à faire par vous. L'interface prépare ce qu'elle peut.</p>
+  <ul class="check">
+  <li><span>Passer les OD de TVA dans le journal de TVA<span class="file">12 écritures repérées à l'étape 2</span></span></li>
+  <li><span>Reprendre l'historique des déclarations depuis la GED DIA<span class="file">Remplir dans Pennylane les déclarations déjà faites sur ACD, sans les envoyer</span></span></li>
+  <li><span>Repérer la prochaine déclaration<span class="file">Régime : réel normal, mensuel (CA3)</span></span></li>
+  <li><span>Reprise TVA dans le module</span></li>
+  <li class="auto"><span>Compte d'attente banque apuré, solde à 0<span class="file">Solde lu par le jeton (lecture des écritures, à confirmer)</span></span></li></ul>
+  <div class="actions"><button class="btn sec" data-t="Maquette : l'étape passe au vert.">Fait</button></div>`},
+ {t:"Banque et finitions",m:["humain"],st:"afaire",html:`
+  <h2>9. Banque et finitions</h2><p class="intro">L'EBICS doit être en place (référent EBICS du cabinet). L'interface donne la date à utiliser.</p>
+  <h3>La banque</h3>
+  <ul class="check">
+  <li><span>Pennylane : figer la compta au 31/12/2026<span class="file">Date de la dernière écriture de banque, trouvée à l'étape 2</span></span></li>
+  <li><span>jedeclare : changer le destinataire vers Pennylane, périodicité quotidienne</span></li>
+  <li><span>jedeclare : recevoir les écritures du 31/12/2026 à aujourd'hui</span></li>
+  <li><span>Pennylane : connecter la console jedeclare.com, puis synchroniser</span></li>
+  <li><span>0 écart sur les transactions et le solde<span class="file">Vérification par le jeton, si l'API le permet</span></span></li>
+  <li><span>Pennylane : défiger la compta</span></li></ul>
+  <h3>Les finitions</h3>
+  <ul class="check">
+  <li><span>ACD : fiche dossier › Ouverture → Pennylane</span></li>
+  <li><span>Dext : changer de logiciel → Pennylane</span></li>
+  <li><span>Pennylane : inviter le client</span></li>
+  <li><span>Pennylane : renvoyer les mandats PA, si besoin</span></li>
+  <li class="auto"><span>Suivi des clients à jour<span class="file">Fait par l'interface : plus d'onglet Automatisation à remplir</span></span></li></ul>
+  <div class="actions"><button class="btn sec" data-t="Maquette : l'étape passe au vert.">Fait</button></div>`},
+ {t:"Checklist finale",m:["jeton","humain"],dep:1,st:"afaire",html:`
+  <h2>10. Checklist finale</h2><p class="intro">Votre checklist de fin de mission. Les cases bleues se cocheraient seules par le jeton, si l'API lit ces données. Les autres sont cochées par vous aux étapes précédentes.</p>
+  <ul class="check">
+  <li><span>Fiche entreprise complète, actionnaires renseignés</span></li>
+  <li class="auto"><span>Résultats N-3 à N-1 identiques aux liasses, N identique à ACD</span></li>
+  <li class="auto"><span>Capital social correct</span></li>
+  <li><span>Immobilisations : écart = 0</span></li>
+  <li class="auto"><span>Tiers lettrés</span></li>
+  <li><span>TVA dans son journal, prochaine déclaration identifiée</span></li>
+  <li><span>Banque synchronisée, 0 écart de solde</span></li>
+  <li class="auto"><span>Compte d'attente à 0</span></li>
+  <li><span>Dext câblé sur Pennylane</span></li>
+  <li><span>Client invité, suivi des clients à jour</span></li></ul>
+  <div class="actions"><button class="btn" disabled>Dossier terminé</button><button class="btn sec" data-go="suivi">Voir le suivi du client</button><span class="note">Actif quand tout est coché. Le rapport final va dans <span class="path">Pennylane\\rapport</span>.</span></div>`}];
+
+const ol=document.getElementById("steps"),panel=document.getElementById("panel");
+function show(i){panel.innerHTML=S[i].html;[...ol.querySelectorAll("button")].forEach((b,j)=>b.setAttribute("aria-current",j===i));}
+S.forEach((s,i)=>{const li=document.createElement("li");const b=document.createElement("button");
+ b.className=(s.st==="fait"?"done":s.st==="cours"?"now":"")+(s.dep?" dep":"");
+ b.innerHTML=`<span class="n">${s.st==="fait"?"✓":i+1}</span><span class="t">${s.t}</span><span class="s">${s.m.map(m=>M[m]).join(s.m.length>1&&s.st!=="x"&&s.t!=="Checklist finale"?" ou ":" + ")} ${F[s.st]}${s.dep?' · selon Pennylane':''}</span>`;
+ b.onclick=()=>show(i);li.append(b);ol.append(li)});
+show(0);
+
+/* ---------- Onglets et messages ---------- */
+/* ---------- Suivi des clients ---------- */
+// état : 1 fait, 0 à faire, 2 en retard, 3 selon Pennylane (bleu), 4 coché à la main
+const C=[
+ {nom:"EI Garnier Conseil",e:[1,1,1,1,1,4,1],mail:"Merci, tout est ok · 10/01",st:"vert",lib:"Terminé"},
+ {nom:"SCI du Moulin",e:[1,1,1,1,1,4,1],mail:"—",st:"vert",lib:"Terminé"},
+ {nom:"SARL Les Tilleuls",e:[1,3,0,0,0,0,0],mail:"Date de bascule ? · 02/01",st:"bleu",lib:"Migration en cours"},
+ {nom:"SELARL Cabinet Roux",e:[1,1,1,1,2,0,1],mail:"Plateforme agréée ? · 08/01",st:"orange",lib:"Relance due"},
+ {nom:"SAS Atelier Vert",e:[1,1,2,0,0,0,0],mail:"Re : accès Pennylane · hier",st:"orange",lib:"Relance due"},
+ {nom:"EURL Transports Bel",e:[1,1,1,2,0,0,0],mail:"Banque introuvable · hier",st:"rouge",lib:"Bloqué"},
+ {nom:"SARL Boulangerie Fil",e:[2,0,0,0,0,0,0],mail:"—",st:"orange",lib:"Annonce à envoyer"},
+ {nom:"SCI Les Hauts",e:[0,0,0,0,0,0,0],mail:"—",st:"gris",lib:"À venir"}];
+const SRC=["Envoyé par l'interface (boîte du cabinet)","Journal du parcours de migration","API Pennylane ou mail de notification, selon Pennylane","API Pennylane, selon Pennylane","API Pennylane ou annuaire, à préciser","Coché à la main par le collaborateur","Étape 9 du parcours"];
+const PAST={1:'<span class="feu vert">fait</span>',0:'<span class="feu gris">—</span>',2:'<span class="feu orange">en retard</span>',3:'<span class="feu bleu">en cours</span>',4:'<span class="feu vert">coché</span>'};
+const sr=document.getElementById("suivi-rows"),fiche=document.getElementById("fiche");
+C.forEach((c,i)=>{const tr=document.createElement("tr");tr.tabIndex=0;
+ tr.innerHTML=`<td><b>${c.nom}</b></td>${c.e.map((x,j)=>`<td title="${SRC[j]}">${PAST[x]}</td>`).join("")}<td class="note">${c.mail}</td><td><span class="feu ${c.st}">${c.lib}</span></td>`;
+ tr.onclick=()=>showFiche(i);sr.append(tr)});
+function showFiche(i){const c=C[i];
+ [...sr.children].forEach((r,j)=>r.classList.toggle("sel",j===i));
+ const L=[["15/12","Mail d'annonce (J-15)","Envoyé par l'interface · validé par Claire M."],["05/01","Dossier basculé, ACD figé","Parcours de migration"],
+  ["07/01","Invitation Pennylane acceptée","Mail de notification ou API Pennylane"],["09/01","Banque connectée","API Pennylane"],["10/01","SIREN rattaché à la plateforme agréée","À préciser"],
+  ["10/01","Application mobile installée","Cochée par Claire M."],["06/01","Dext reconnecté","Étape 9 du parcours"]];
+ const N=["Mail d'annonce","Bascule","Invitation Pennylane","Connexion de la banque","Rattachement à la plateforme agréée","Application mobile","Dext"];
+ const ev=[];c.e.forEach((x,j)=>{if(x===1||x===4)ev.push(L[j]);else if(x===2)ev.push(["","⚠ "+N[j]+" : en retard","Relance préparée, en attente de votre validation"]);else if(x===3)ev.push(["",N[j]+" : en cours",L[j][2]]);});
+ if(c.mail!=="—")ev.push(["",'Dernier mail du client : « '+c.mail.split(" · ")[0]+" »","Boîte du cabinet · à traiter dans Outlook"]);
+ if(!ev.length)ev.push(["","Rien encore","Le mail d'annonce partira 15 jours avant la bascule"]);
+ fiche.innerHTML=`<h2>Fiche client : ${c.nom}</h2><p class="intro">Tout l'historique de la migration, sans ouvrir vos mails. Exemple fictif.</p>
+ <ol class="timeline">${ev.map(e=>`<li><span class="d">${e[0]}</span><b>${e[1]}</b><span class="note">${e[2]}</span></li>`).join("")}</ol>
+ <div class="actions"><button class="btn sec" data-t="Maquette : coche ou corrige une étape. L'historique garde qui et quand.">Corriger une étape</button><button class="btn small" data-t="Maquette : export Excel du suivi.">Exporter en Excel</button></div>`;}
+showFiche(4);
+
+/* ---------- Onglets et messages ---------- */
+function go(v){document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x.dataset.view===v));
+ ["porte","vague","suivi"].forEach(k=>document.getElementById("v-"+k).hidden=k!==v);window.scrollTo(0,0);}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>go(b.dataset.view));
+const t=document.getElementById("toast");let tm;
+function toast(m){t.textContent=m;t.classList.add("on");clearTimeout(tm);tm=setTimeout(()=>t.classList.remove("on"),2400)}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return}const b=e.target.closest("[data-t]");if(b)toast(b.dataset.t)});
+</script>
+</body>
+</html>

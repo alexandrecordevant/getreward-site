@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le nouveau parcours de migration ACD → Pennylane · NB Expertise</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F6F7F4,#0f1714);--surface:light-dark(#fff,#16211d);--ink:light-dark(#14201B,#e6ece9);--muted:light-dark(#55635D,#9fb0a8);--line:light-dark(#D9DFD9,#2a3832);--accent:light-dark(#0B6E55,#4cc3a0);--accent-soft:light-dark(#e2f0eb,#173229);--blue:light-dark(#1f5fa8,#7fb2ef);--blue-soft:light-dark(#e3ecf8,#17263a);--amber:light-dark(#8a5300,#f0b45a);--amber-soft:light-dark(#fbeedb,#3a2a14);--grey:light-dark(#4b5551,#b9c4bf);--grey-soft:light-dark(#eceeec,#222c28);--red:light-dark(#b3361f,#f08a73);--red-soft:light-dark(#f7e1dc,#3a201a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:960px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding-block:clamp(22px,4vw,44px)}
+h1,h2{font-family:"Bricolage Grotesque","Public Sans",sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,6vw,54px);color:var(--accent)}
+h2{font-size:clamp(22px,3vw,28px);margin-bottom:14px}
+h3{margin:0 0 6px;font-size:17px}
+p{margin:0 0 12px;max-width:68ch}
+ul{margin:0 0 12px;padding-left:1.2em}
+li{margin-bottom:4px}
+a{color:var(--accent)}
+.top{background:var(--surface);border-bottom:1px solid var(--line)}
+.who{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--muted);font-size:14px;margin-bottom:18px}
+.who b{color:var(--accent)}
+.lead{font-size:19px;margin-top:14px}
+.pre{margin-top:20px;border:2px solid var(--accent);background:var(--accent-soft);border-radius:10px;padding:16px 20px}
+.pre p:last-child{margin:0}
+.note{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.card.in{border-color:var(--accent);background:var(--accent-soft)}
+.card.wait{border:2px dashed var(--blue);background:var(--blue-soft)}
+.card ul{margin:0}
+.mode{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.02em;padding:2px 9px;border-radius:99px;white-space:nowrap;vertical-align:middle}
+.m-script{color:var(--accent);background:var(--accent-soft)}
+.m-jeton{color:var(--blue);background:var(--blue-soft)}
+.m-ecran{color:var(--amber);background:var(--amber-soft)}
+.m-humain{color:var(--grey);background:var(--grey-soft)}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:10px;margin:0 0 18px;padding:0;list-style:none}
+.legend li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:15px;margin:0}
+.legend .mode{margin-bottom:4px}
+/* le schéma : 4 phases, de gauche à droite */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;counter-reset:etape}
+.phase{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;position:relative}
+.phase h3{font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0}
+.phase:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:12px;color:var(--muted);font-weight:700}
+.step{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;line-height:1.4;background:var(--bg)}
+.step b{display:block;font-size:15px}
+.step b::before{counter-increment:etape;content:counter(etape) ". ";color:var(--accent)}
+.step.dep{border:2px dashed var(--blue)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);font-size:15px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600;background:var(--bg)}
+td:first-child{font-weight:600;white-space:nowrap}
+.gone{color:var(--accent);font-weight:600}
+.cta{display:inline-block;background:var(--accent);color:light-dark(#fff,#0f1714);font-weight:700;text-decoration:none;padding:12px 20px;border-radius:8px;margin:4px 12px 8px 0}
+.cta.alt{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+@media(max-width:760px){
+.flow{grid-template-columns:1fr}
+.phase:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-20px}
+.flow{gap:24px}
+td:first-child{white-space:normal}
+}
+.tree{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:0 0 14px;font:13.5px/1.7 ui-monospace,Consolas,monospace;white-space:pre;overflow-x:auto}
+.tree em{font-style:normal;color:var(--muted)}
+ol.rules{margin:0;padding-left:1.3em}
+ol.rules li{margin-bottom:8px}
+</style>
+</head>
+<body>
+
+<header class="top band">
+<div class="wrap">
+<div class="who"><span><b>GetReward</b> · pour NB Expertise</span><span>9 décembre 2026</span></div>
+<h1>Le nouveau parcours de migration ACD → Pennylane</h1>
+<p class="lead">Votre procédure en 7 niveaux devient un parcours en 10 étapes. Vous le pilotez depuis une interface, dossier par dossier.</p>
+<div class="pre">
+<p><b>Une première version, qui peut encore s'améliorer.</b> Ce parcours reprend votre procédure, geste par geste. Il a été testé sur un vrai dossier.</p>
+<p>Deux choses le feront évoluer : vos remarques, et les réponses de Pennylane aux questions du formulaire. Ces réponses disent ce que l'outil pourra faire seul dans Pennylane.</p>
+</div>
+</div>
+</header>
+
+<main>
+
+<section class="band">
+<div class="wrap">
+<h2>Ce que le dossier test a montré</h2>
+<div class="grid">
+<div class="card in">
+<h3>Ce qui fonctionne</h3>
+<ul>
+<li>Les FEC des exercices clos sont équilibrés.</li>
+<li>Les à-nouveaux reprennent bien les soldes de l'année précédente.</li>
+<li>La décentralisation de la banque est mécanique. Un script la reproduit à l'identique.</li>
+</ul>
+</div>
+<div class="card">
+<h3>Ce que la méthode actuelle perd</h3>
+<ul>
+<li>Le lettrage des écritures de l'exercice en cours.</li>
+<li>Les références des pièces bancaires.</li>
+<li>Du temps : le journal banque supprimé puis recollé dans ACD.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Vous pilotez depuis une interface, pas avec un manuel</h2>
+<p>L'interface tourne sur un poste du cabinet. Elle lit vos dossiers clients. Les données restent chez vous. Elle a trois onglets :</p>
+<ul>
+<li><b>Portefeuille et vagues.</b> La liste de vos dossiers, exportée une fois d'ACD. Vous filtrez par collaborateur, date de clôture ou régime. Vous cochez des dossiers pour créer une vague.</li>
+<li><b>Vague sélectionnée.</b> Pour chaque dossier : les 10 étapes, une pastille verte, orange ou rouge, et le geste suivant. Pour un geste dans Pennylane, l'interface donne les valeurs à recopier et les réglages à cocher.</li>
+<li><b>Suivi des clients.</b> Chaque client, de l'annonce jusqu'à la fin de son passage à Pennylane. Voir plus bas.</li>
+</ul>
+<p>Un collaborateur valide chaque étape importante. Aucune IA ne touche aux données comptables : les traitements sont des scripts, et leurs résultats sont contrôlés.</p>
+<p><a class="cta" href="../maquette/">Voir la maquette de l'interface</a></p>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Un répertoire par dossier : votre sous-dossier « Pennylane »</h2>
+<p>Votre kit de départ demande déjà un sous-dossier « Pennylane » dans chaque dossier client. Votre règle d'or n° 4 y range chaque export et chaque sauvegarde. L'interface s'appuie sur ce sous-dossier.</p>
+<div class="tree">\\serveur\Dossiers clients\
+  portefeuille.csv               <em>la liste des dossiers, exportée d'ACD</em>
+  Les Tilleuls - TILL01\
+    Pennylane\
+      exports\                   <em>ce que vous exportez d'ACD : l'interface le surveille</em>
+      prets\                     <em>les fichiers prêts pour Pennylane</em>
+      rapport\                   <em>les contrôles et le rapport final</em>
+      journal                    <em>ce qui est fait : une relance ne crée pas de doublon</em></div>
+<ul>
+<li><b>L'identifiant unique est le SIREN.</b> ACD le met dans le nom de chaque FEC. Pennylane crée un dossier à partir du SIREN.</li>
+<li><b>Le code dossier ACD complète le SIREN.</b> Certains exports portent seulement ce code. La liste des dossiers fait le lien. Un dossier sans SIREN utilise son code ACD.</li>
+<li><b>Les jetons Pennylane ne vont jamais dans ce répertoire.</b> L'interface les garde à part, chiffrés, sur le poste.</li>
+</ul>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Le parcours d'un dossier</h2>
+<ul class="legend">
+<li><span class="mode m-script">Script</span><br>L'outil fait le travail seul et contrôle le résultat.</li>
+<li><span class="mode m-jeton">Jeton</span><br>L'outil agit ou vérifie dans Pennylane par l'API, après votre validation.</li>
+<li><span class="mode m-ecran">Écran</span><br>Vous faites le geste dans Pennylane. L'interface vous donne les valeurs.</li>
+<li><span class="mode m-humain">Humain</span><br>Un geste dans ACD, jedeclare ou Dext, ou une décision.</li>
+</ul>
+<div class="flow">
+<div class="phase">
+<h3>ACD</h3>
+<div class="step"><b>Collecte</b><span class="mode m-humain">Humain</span><br>Tous les exports en une séance, dans le sous-dossier Pennylane : FEC, journal BQ, balance, sauvegarde, puis immobilisations. ACD est figé ensuite.</div>
+</div>
+<div class="phase">
+<h3>L'outil</h3>
+<div class="step"><b>Préparation</b><span class="mode m-script">Script</span><br>Contrôles, banque décentralisée, immobilisations converties, paires de lettrage. OD de TVA : à préciser avec vous.</div>
+<div class="step"><b>Validation</b><span class="mode m-humain">Humain</span><br>Vous lisez le rapport. Rien ne part si le dossier est rouge.</div>
+</div>
+<div class="phase">
+<h3>Pennylane</h3>
+<div class="step dep"><b>Création du dossier</b><span class="mode m-ecran">Écran</span> ou <span class="mode m-jeton">Jeton</span><br>Fiche, actionnaires, équipe, 5 exercices, paramètres, jeton du dossier.</div>
+<div class="step dep"><b>Imports des FEC</b><span class="mode m-ecran">Écran</span> ou <span class="mode m-jeton">Jeton</span><br>Du plus ancien au plus récent, contrôle avant chaque clôture.</div>
+<div class="step dep"><b>Immobilisations</b><span class="mode m-ecran">Écran</span> ou <span class="mode m-jeton">Jeton</span><br>Tableau prêt, plus de matrice.</div>
+<div class="step dep"><b>Lettrage</b><span class="mode m-jeton">Jeton</span><br>Les paires retrouvées dans ACD.</div>
+</div>
+<div class="phase">
+<h3>Finitions</h3>
+<div class="step"><b>TVA et compte d'attente</b><span class="mode m-humain">Humain</span><br>OD de TVA, déclarations déjà faites, prochaine déclaration.</div>
+<div class="step"><b>Banque et finitions</b><span class="mode m-humain">Humain</span><br>Figer, jedeclare, défiger. ACD, Dext, invitation, mandats PA.</div>
+<div class="step dep"><b>Checklist finale</b><span class="mode m-jeton">Jeton</span> + <span class="mode m-humain">Humain</span><br>Votre checklist, cochée en partie par le jeton.</div>
+</div>
+</div>
+<p class="note" style="margin-top:12px">Cadre en pointillés bleus : le mode dépend des réponses de Pennylane.</p>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Vos 4 règles d'or, gardées par l'interface</h2>
+<ol class="rules">
+<li><b>Toujours du plus ancien au plus récent.</b> L'interface débloque un FEC quand le précédent est contrôlé.</li>
+<li><b>À la clôture, jamais de report des à-nouveaux.</b> L'interface le rappelle avant chaque clôture.</li>
+<li><b>Contrôler le résultat après chaque import, face aux liasses.</b> Le jeton relit les écritures dans Pennylane et compare, si Pennylane confirme cette lecture.</li>
+<li><b>Chaque export ou sauvegarde va dans le dossier Pennylane.</b> C'est le répertoire que lit l'interface.</li>
+</ol>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Avant, après : niveau par niveau</h2>
+<div class="scroll">
+<table>
+<thead><tr><th>Votre niveau</th><th>Aujourd'hui</th><th>Demain</th></tr></thead>
+<tbody>
+<tr><td>1. Créer le dossier</td><td>Fiche, actionnaires, équipe, 5 exercices et paramètres saisis d'après la DIA et les statuts</td><td>Valeurs préparées par l'interface. <span class="mode m-ecran">Écran</span>, ou <span class="mode m-jeton">Jeton</span> si Pennylane le permet. Jeton du dossier collé dans l'interface.</td></tr>
+<tr><td>2. Historique</td><td>3 imports, résultat comparé aux liasses à la main, clôtures</td><td>Contrôles faits avant l'import <span class="mode m-script">Script</span>. Contrôle après chaque import <span class="mode m-jeton">Jeton</span>. Import et clôture <span class="mode m-ecran">Écran</span> ou <span class="mode m-jeton">Jeton</span>.</td></tr>
+<tr><td>3. Exercice en cours</td><td>Banque décentralisée avec Claude, Excel et un prompt Word. Journal supprimé et recollé dans ACD. Nouvel export.</td><td><span class="gone">Plus de journal supprimé ni recollé dans ACD</span>, si vous validez un FEC produit par l'outil. Banque décentralisée <span class="mode m-script">Script</span>, avec le lettrage et les références. Résultat, banque et fournisseurs contrôlés face à la balance.</td></tr>
+<tr><td>4. Immobilisations</td><td>Connexion désactivée, pré-clôture N-1 restaurée, export, matrice Excel, import, retour à l'exercice N</td><td>Export pendant la collecte, avec un rappel pour revenir à l'exercice N. <span class="gone">Plus de matrice.</span> Tableau prêt <span class="mode m-script">Script</span>. Import <span class="mode m-ecran">Écran</span> ou <span class="mode m-jeton">Jeton</span>. Écart vérifié dans la révision.</td></tr>
+<tr><td>5. Lettrage et TVA</td><td>Lettrage, OD de TVA, déclarations, compte d'attente, reprise TVA : tout à la main</td><td>Lettrage <span class="mode m-jeton">Jeton</span>, après votre validation. OD de TVA : préparation par l'outil possible, à préciser avec vous. TVA <span class="mode m-humain">Humain</span>.</td></tr>
+<tr><td>6. Banque</td><td>Figer, jedeclare, synchroniser, contrôler, défiger</td><td>Mêmes gestes <span class="mode m-humain">Humain</span>. Date pour figer donnée par l'outil.</td></tr>
+<tr><td>7. Finitions</td><td>Fiche ACD, Dext, invitation, mandats PA, onglet Automatisation du fichier de suivi</td><td>Mêmes gestes <span class="mode m-humain">Humain</span>. <span class="gone">Plus de fichier de suivi à remplir :</span> l'interface tient le suivi.</td></tr>
+<tr><td>Checklist finale</td><td>Cochée à la main</td><td>Cochée en partie par le jeton, selon ce que l'API lit. Rapport final rangé dans le dossier Pennylane.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Le suivi jusqu'au bout, sans ouvrir vos mails</h2>
+<p>La migration d'un dossier ne s'arrête pas à la bascule. Le client doit aussi faire ses actions. L'interface suit chaque client jusqu'au bout, pour la migration seulement. Vous continuez à répondre aux clients dans Outlook.</p>
+<h3>Les mails envoyés par l'interface</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>Quand</th><th>Mail</th><th>Envoi</th></tr></thead>
+<tbody>
+<tr><td>J-15</td><td>Annonce : pourquoi, quand, ce qui change pour le client</td><td>Depuis votre boîte, après votre validation</td></tr>
+<tr><td>J0</td><td>Bascule : invitation Pennylane, puis les actions guidées (compte, banque, plateforme agréée, application)</td><td>Idem</td></tr>
+<tr><td>J+3, J+7</td><td>Relance, seulement si une action manque</td><td>Idem, par lot : « Valider et envoyer 4 mails »</td></tr>
+</tbody>
+</table>
+</div>
+<h3 style="margin-top:18px">Ce que l'interface suit, client par client</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>Étape du client</th><th>Comment l'interface le sait</th></tr></thead>
+<tbody>
+<tr><td>Annonce envoyée</td><td>Elle l'envoie elle-même</td></tr>
+<tr><td>Dossier basculé, Dext reconnecté</td><td>Le parcours de migration</td></tr>
+<tr><td>Invitation Pennylane acceptée</td><td>API ou mail de notification Pennylane, <i>selon les réponses de Pennylane</i></td></tr>
+<tr><td>Banque connectée</td><td>API Pennylane, <i>selon les réponses de Pennylane</i></td></tr>
+<tr><td>SIREN rattaché à la plateforme agréée</td><td><i>À préciser avec vous</i> : que vérifiez-vous exactement ?</td></tr>
+<tr><td>Application mobile installée</td><td>Case cochée par le collaborateur</td></tr>
+<tr><td>Dernier mail du client, question en attente</td><td>Lecture de votre boîte (Microsoft 365), en lecture seule</td></tr>
+</tbody>
+</table>
+</div>
+<ul style="margin-top:14px">
+<li><b>Les mails lus :</b> l'interface rattache chaque mail à un client par son adresse ou par une notification Pennylane. Pas d'IA. Elle garde la date, l'expéditeur et l'objet, pas le contenu.</li>
+<li><b>Les mails à traiter :</b> une liste des questions des clients, avec un lien pour les ouvrir dans Outlook.</li>
+<li><b>Les indicateurs :</b> clients basculés, en cours, bloqués, sans réponse depuis plus de 7 jours.</li>
+<li><b>La fiche client :</b> tout l'historique de sa migration, avec qui a fait quoi et quand.</li>
+</ul>
+<p class="note">Ce suivi remplace votre fichier de suivi et son onglet Automatisation pendant la migration. Il sert environ 6 mois.</p>
+<p><a class="cta alt" href="../maquette/">Voir l'onglet « Suivi des clients » dans la maquette</a></p>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Ce qui est acquis, ce qui dépend de Pennylane</h2>
+<div class="grid">
+<div class="card in">
+<h3>Acquis dès maintenant</h3>
+<ul>
+<li>Plus de Claude, d'Excel ni de prompt Word pour la banque.</li>
+<li>Plus de matrice Excel pour les immobilisations.</li>
+<li>Des contrôles automatiques avant chaque import.</li>
+<li>Une seule séance d'exports dans ACD par dossier.</li>
+<li>Un suivi des clients tenu par l'interface, sans saisie : mails d'annonce et de relance préparés, mails des clients rattachés.</li>
+</ul>
+<h3 style="margin-top:14px">À confirmer avec vous</h3>
+<ul>
+<li>Plus de journal banque supprimé puis recollé dans ACD : il faut votre accord pour importer un FEC produit par l'outil, et un test sur un FEC exporté tel quel.</li>
+</ul>
+</div>
+<div class="card wait">
+<h3>Selon les réponses de Pennylane</h3>
+<ul>
+<li><b>Scénario minimal :</b> création, imports et immobilisations restent à l'écran, guidés par l'interface.</li>
+<li><b>Scénario complet :</b> vous faites la collecte et vous validez le rapport. L'outil fait le reste dans Pennylane. Il vous reste la TVA, la banque et les finitions.</li>
+</ul>
+<p class="note" style="margin:8px 0 0">D'après la documentation publique, l'API sait lire et créer des écritures, et lettrer. Les contrôles après chaque import en dépendent. Nous n'avons trouvé ni création de dossier, ni import FEC, ni clôture par l'API. Pennylane doit le confirmer.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Ce qui reste à faire dans ACD</h2>
+<p>La collecte reste un geste humain. L'ordre compte :</p>
+<ol class="rules">
+<li>Journal BQ en mode pièce, si ce réglage reste utile (question du formulaire).</li>
+<li>Exports : 4 FEC, journal BQ, balance éditée. Liasses et fiche DIA depuis la GED.</li>
+<li>Sauvegarde du dossier ACD, avant toute restauration.</li>
+<li>Immobilisations : connexion désactivée, pré-clôture N-1 restaurée, export, puis retour à l'exercice N avec la sauvegarde.</li>
+</ol>
+<p class="note">L'interface rappelle le retour à l'exercice N tant que ce n'est pas coché. Question posée dans le formulaire : l'export des immobilisations peut-il se faire sans restauration ?</p>
+</div>
+</section>
+
+<section class="band" id="reponses">
+<div class="wrap">
+<h2>Vos réponses</h2>
+<p>Le formulaire contient les questions pour Pennylane, puis quelques questions pour vous : ACD et le dossier test, la liste des dossiers et le répertoire, le suivi des clients, votre avis.</p>
+<p><a class="cta" href="https://app.getreward.pro/f/ApeW4IbIxr6UKn96ai-a2opw">Ouvrir le formulaire</a><a class="cta alt" href="../maquette/">Voir la maquette</a></p>
+<p class="note">Votre procédure cite aussi des fichiers que je n'ai pas encore : Excel de transfert, prompt Word « Décentralisation banque », export des immobilisations et fichier « Transfert immo », liasses des 3 exercices clos, balance de l'exercice en cours, fiche DIA. Le formulaire vous demande lesquels vous pouvez m'envoyer.</p>
+</div>
+</section>
+
+</main>
+
+<footer class="band">
+<div class="wrap">
+<p><b>Alex · GetReward</b> · 06 18 48 79 55 · <a href="../">Revoir la proposition complète</a></p>
+</div>
+</footer>
+
+</body>
+</html>
