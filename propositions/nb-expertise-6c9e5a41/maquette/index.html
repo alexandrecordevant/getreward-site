@@ -10,7 +10,7 @@
    IDEA le répertoire du cabinet est la source ; l'interface montre le geste suivant de chaque dossier
    COLOUR blanc, encre, vert GetReward ; feux vert / orange / rouge ; 4 couleurs de mode
    TYPE police système, chiffres tabulaires
-   LAYOUT barre d'app avec 2 onglets (Portefeuille, Vague) ; vague = liste à gauche, étapes, détail ; empilé sous 900px */
+   LAYOUT barre d'app avec 2 onglets (Portefeuille, Lot) ; lot = liste à gauche, étapes, détail ; empilé sous 900px */
 :root{color-scheme:light dark;--bg:light-dark(#F6F7F4,#0f1714);--surface:light-dark(#fff,#16211d);--ink:light-dark(#14201B,#e6ece9);--muted:light-dark(#55635D,#9fb0a8);--line:light-dark(#D9DFD9,#2a3832);--accent:light-dark(#0B6E55,#4cc3a0);--accent-soft:light-dark(#e2f0eb,#173229);--blue:light-dark(#1f5fa8,#7fb2ef);--blue-soft:light-dark(#e3ecf8,#17263a);--amber:light-dark(#8a5300,#f0b45a);--amber-soft:light-dark(#fbeedb,#3a2a14);--grey:light-dark(#4b5551,#b9c4bf);--grey-soft:light-dark(#eceeec,#222c28);--vert:light-dark(#1d7f45,#5fd08f);--vert-s:light-dark(#e3f3e8,#16301f);--orange:light-dark(#a35a00,#f0a54a);--orange-s:light-dark(#fbeedb,#3a2a14);--rouge:light-dark(#b3361f,#f08a73);--rouge-s:light-dark(#f7e1dc,#3a201a)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -125,8 +125,8 @@ table.suivi tbody tr:hover,table.suivi tbody tr.sel{background:var(--accent-soft
 <div class="appbar">
 <span class="logo">Migration ACD → Pennylane</span>
 <div class="tabs" role="tablist">
-<button role="tab" aria-selected="false" data-view="porte">Portefeuille et vagues</button>
-<button role="tab" aria-selected="true" data-view="vague">Vague sélectionnée</button>
+<button role="tab" aria-selected="false" data-view="porte">Portefeuille et lots</button>
+<button role="tab" aria-selected="true" data-view="lot">Lot de dossiers</button>
 <button role="tab" aria-selected="false" data-view="suivi">Suivi des clients</button>
 </div>
 <span class="muted repo-top">Répertoire : <span class="path">\\serveur\Dossiers clients</span> · lu il y a 2 min</span>
@@ -134,28 +134,28 @@ table.suivi tbody tr:hover,table.suivi tbody tr.sel{background:var(--accent-soft
 
 <!-- ÉCRAN 1 : le portefeuille, lu depuis portefeuille.csv -->
 <section class="view porte" id="v-porte" hidden>
-<div class="head"><h1>Portefeuille</h1><span class="muted">Lu depuis <span class="path">portefeuille.csv</span> (liste des dossiers exportée d'ACD) · 142 dossiers · 8 déjà dans la vague « Pilote »</span></div>
+<div class="head"><h1>Portefeuille</h1><span class="muted">Lu depuis <span class="path">portefeuille.csv</span> (liste des dossiers exportée d'ACD) · 142 dossiers · 8 déjà dans le lot « Pilote »</span></div>
 <div class="repo"><span class="feu vert">Répertoire relié</span><span class="note">Chaque dossier est relié à son dossier client par le SIREN. Le code dossier ACD sert d'identifiant quand le SIREN manque.</span></div>
 <div class="filters">
 <label>Collaborateur <select><option>Tous</option><option>Claire M.</option><option>Julien P.</option><option>Sarah K.</option></select></label>
 <label>Clôture <select><option>Toutes</option><option>31/12</option><option>Hors 31/12</option></select></label>
 <label>Régime <select><option>Tous</option><option>IS</option><option>IR (BIC, BNC)</option><option>SCI</option></select></label>
-<label>État <select><option>Pas encore dans une vague</option><option>Tous</option></select></label>
+<label>État <select><option>Pas encore dans un lot</option><option>Tous</option></select></label>
 </div>
 <div class="scroll"><table>
-<thead><tr><th></th><th>Code ACD</th><th>SIREN</th><th>Raison sociale</th><th>Clôture</th><th>Régime</th><th>Collaborateur</th><th>Dossier client</th><th>Vague</th></tr></thead>
+<thead><tr><th></th><th>Code ACD</th><th>SIREN</th><th>Raison sociale</th><th>Clôture</th><th>Régime</th><th>Collaborateur</th><th>Dossier client</th><th>Lot</th></tr></thead>
 <tbody id="porte-rows"></tbody>
 </table></div>
-<div class="actions"><button class="btn" id="creer-vague">Créer la vague 2 avec les dossiers cochés</button><span class="note" id="nb-coches">3 dossiers cochés</span></div>
+<div class="actions"><button class="btn" id="creer-lot">Créer le lot 2 avec les dossiers cochés</button><span class="note" id="nb-coches">3 dossiers cochés</span></div>
 <p class="note">L'interface crée le sous-dossier <span class="path">Pennylane</span> de chaque dossier coché s'il n'existe pas. Votre procédure le demande déjà dans le kit de départ.</p>
 </section>
 
-<!-- ÉCRAN 2 : la vague et le parcours d'un dossier -->
-<section class="view" id="v-vague">
+<!-- ÉCRAN 2 : le lot et le parcours d'un dossier -->
+<section class="view" id="v-lot">
 <div class="layout">
 <aside>
-<h2>Vague sélectionnée</h2>
-<select class="vsel" aria-label="Choisir la vague"><option>Pilote · 8 dossiers</option><option>Vague 2 · 3 dossiers</option></select>
+<h2>Lot de dossiers</h2>
+<select class="vsel" aria-label="Choisir le lot"><option>Pilote · 8 dossiers</option><option>Lot 2 · 3 dossiers</option></select>
 <div class="kpis"><span class="feu vert">2 finis</span><span class="feu bleu">4 en cours</span><span class="feu rouge">1 bloqué</span><span class="feu gris">1 à venir</span></div>
 <ul class="dossiers" id="dossiers"></ul>
 </aside>
@@ -183,7 +183,7 @@ table.suivi tbody tr:hover,table.suivi tbody tr.sel{background:var(--accent-soft
 <div class="tile go"><b>4</b>relances prêtes à valider</div>
 </div>
 <div class="filters">
-<label>Vague <select><option>Pilote</option><option>Toutes</option></select></label>
+<label>Lot <select><option>Pilote</option><option>Tous</option></select></label>
 <label>Collaborateur <select><option>Tous</option><option>Claire M.</option><option>Julien P.</option><option>Sarah K.</option></select></label>
 <label>Statut <select><option>Tous</option><option>Bloqués</option><option>Relance due</option><option>Terminés</option></select></label>
 </div>
@@ -248,9 +248,9 @@ P.forEach((r,i)=>{const tr=document.createElement("tr");const inV=!!r[8];const p
  const lien=r[7]==="ok"?'<span class="feu vert">relié</span>':r[7]==="code"?'<span class="feu vert">relié par le code ACD</span>':'<span class="feu orange">2 dossiers possibles</span>';
  tr.innerHTML=`<td>${inV?"":`<input type="checkbox" ${pre?"checked":""} aria-label="Ajouter ${r[3]}">`}</td><td><code>${r[1]}</code></td><td class="num">${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td>${r[6]}</td><td>${lien}</td><td>${inV?'<span class="feu bleu">Pilote</span>':""}</td>`;pr.append(tr)});
 pr.addEventListener("change",()=>{document.getElementById("nb-coches").textContent=pr.querySelectorAll("input:checked").length+" dossiers cochés"});
-document.getElementById("creer-vague").onclick=()=>toast("Maquette : la vague 2 est créée, avec un sous-dossier Pennylane par dossier.");
+document.getElementById("creer-lot").onclick=()=>toast("Maquette : le lot 2 est créé, avec un sous-dossier Pennylane par dossier.");
 
-/* ---------- Vague ---------- */
+/* ---------- Lot ---------- */
 const D=[
  {nom:"SARL Les Tilleuls",id:"000 000 001 · TILL01",etat:[1,1,1,2,0,0,0,0,0,0]},
  {nom:"EI Garnier Conseil",id:"000 000 002 · GARN02",etat:[1,1,1,1,1,1,1,1,1,1]},
@@ -436,7 +436,7 @@ showFiche(4);
 
 /* ---------- Onglets et messages ---------- */
 function go(v){document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x.dataset.view===v));
- ["porte","vague","suivi"].forEach(k=>document.getElementById("v-"+k).hidden=k!==v);window.scrollTo(0,0);}
+ ["porte","lot","suivi"].forEach(k=>document.getElementById("v-"+k).hidden=k!==v);window.scrollTo(0,0);}
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>go(b.dataset.view));
 const t=document.getElementById("toast");let tm;
 function toast(m){t.textContent=m;t.classList.add("on");clearTimeout(tm);tm=setTimeout(()=>t.classList.remove("on"),2400)}
